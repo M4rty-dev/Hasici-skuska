@@ -30,14 +30,15 @@ python3 -m http.server 8000
 
 Potom otvor `http://localhost:8000`.
 
-## Cloudová záloha (Supabase)
+## Účty a ukladanie pokroku (Supabase)
 
-Pokrok sa dá synchronizovať medzi zariadeniami cez [Supabase](https://supabase.com) (bezplatný plán).
+V Nastaveniach sa dá zaregistrovať a prihlásiť **menom a 4-miestnym PINom**. Pokrok sa potom automaticky ukladá do databázy a je dostupný na každom zariadení.
 
-- `supabase/schema.sql` – tabuľka `progress` (jeden riadok JSON na používateľa) a Row Level Security, takže každý prihlásený vidí len svoje dáta.
-- Appka komunikuje priamo s REST API Supabase (`/auth/v1` na prihlásenie e-mailom a heslom, `/rest/v1/progress` na dáta), bez ďalších knižníc.
-- V appke sa používa iba **publishable key** (`sb_publishable_…`), ktorý je určený na verejné použitie. Secret key sa do appky nikdy nedáva.
-- Pri synchronizácii sa lokálny a cloudový pokrok **zlučujú** (napr. pri otázke vyhrá záznam s viac odpoveďami, hviezdičky a história sa spoja), takže sa nič nestratí.
+- `supabase/schema.sql` – tabuľka `ucty` a funkcie `registracia`, `prihlasenie`, `nacitaj`, `uloz` (PL/pgSQL, `security definer`).
+- K tabuľke sa cez API nedostane nikto (RLS bez pravidiel, odobraté práva). Appka smie volať len tieto štyri funkcie.
+- PIN sa ukladá ako **bcrypt hash** (`pgcrypto`). Po 5 zlých pokusoch sa účet na 15 minút zamkne.
+- Po prihlásení appka dostane náhodný token a ďalej pracuje len s ním. Pokrok z telefónu a z účtu sa pri ukladaní **zlučuje**.
+- V appke je len verejná adresa projektu a **publishable key**, žiadne tajné údaje.
 
 ## Aktualizácia
 
