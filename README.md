@@ -36,6 +36,7 @@ V Nastaveniach sa dá zaregistrovať a prihlásiť **menom a 4-miestnym PINom**.
 
 - `supabase/schema.sql` – tabuľka `ucty` a funkcie `registracia`, `prihlasenie`, `nacitaj`, `uloz` (PL/pgSQL, `security definer`).
 - `supabase/admin.sql` – migrácia na verziu 1.9: príznak `admin`, tabuľka `zariadenia` (anonymný pokrok podľa ID zariadenia) a admin funkcie `admin_prehlad`, `admin_pin`, `admin_zmaz`. Oprávnenie admina overuje server cez token, appka ho len zobrazuje.
+- `supabase/bezpecnost.sql` – migrácia na verziu 2.0: zmena PINu používateľom (`zmen_pin`), odhlásenie z ostatných zariadení (`odhlas_vsade`), nový token pri zmene PINu, limit veľkosti pokroku 300 kB, limity počtu nových účtov a zariadení za hodinu a deň, strop veľkosti databázy, mazanie zariadení neaktívnych 120 dní a postupne dlhší zámok admin účtu.
 - K tabuľke sa cez API nedostane nikto (RLS bez pravidiel, odobraté práva). Appka smie volať len tieto štyri funkcie.
 - PIN sa ukladá ako **bcrypt hash** (`pgcrypto`). Po 5 zlých pokusoch sa účet na 15 minút zamkne.
 - Po prihlásení appka dostane náhodný token a ďalej pracuje len s ním. Pokrok z telefónu a z účtu sa pri ukladaní **zlučuje**.

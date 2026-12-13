@@ -417,8 +417,9 @@ const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],[
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='1.9',VDATE='13. 12. 2026';
+const VER='2.0',VDATE='13. 12. 2026';
 const CHANGES=[
+ ['2.0','13. 12. 2026',['Zmena PINu v Nastaveniach → Môj účet','Odhlásenie z ostatných zariadení','Lepšia ochrana účtov a servera proti zneužitiu']],
  ['1.9','13. 12. 2026',['Pokrok sa bez prihlásenia anonymne zálohuje na server podľa ID zariadenia']],
  ['1.8','13. 12. 2026',['Stav „nové“ premenovaný na „nepoznám“','Nová sekcia Vzhľad: farba, svetlý/tmavý režim, pozadie, veľkosť písma, animácie a úvodná obrazovka']],
  ['1.7.2','13. 12. 2026',['Nová adresa: hasici.makol.eu']],
@@ -537,7 +538,7 @@ async function cloudSync(silent){if(syncing||!C.token||!cloudOn())return;syncing
  const r=await rpc('nacitaj',{p_token:C.token});applyMerged(r&&r.data);if(r&&'admin' in r){const was=!!C.admin;C.admin=!!r.admin;if(was!==C.admin&&!C.admin&&tab==='ad')tab='na'}
  await rpc('uloz',{p_token:C.token,p_data:S});C.last=Date.now();C.err='';csave();if(!silent)toast('Pokrok uložený');
  if(!stack.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderMain(true)}
- catch(e){C.err=String(e.message||e);if(/Neplatné prihlásenie/.test(C.err)){delete C.token;toast('Prihlás sa znova')}csave();if(!silent)toast('Uloženie zlyhalo: '+C.err)}finally{syncing=false}}
+ catch(e){C.err=String(e.message||e);if(/Neplatné prihlásenie/.test(C.err)){delete C.token;C.admin=false;C.err='';toast('Bol si odhlásený – prihlás sa znova');if(!stack.length)renderMain(true)}csave();if(!silent)toast('Uloženie zlyhalo: '+C.err)}finally{syncing=false}}
 function cloudAuto(){if(!cloudOn())return;clearTimeout(cTimer);if(C.token){if(!syncing)cTimer=setTimeout(()=>cloudSync(true),3000)}else cTimer=setTimeout(anonSync,4000)}
 function cloudFlush(){if(!cTimer)return;clearTimeout(cTimer);cTimer=null;C.token?cloudSync(true):anonSync()}
 function cloudHtml(){
@@ -550,6 +551,8 @@ function cloudHtml(){
  <small style="display:block;margin-top:10px">${cMode==='reg'?'Po registrácii sa tvoj pokrok bude automaticky ukladať a nájdeš ho na každom zariadení, kde sa prihlásiš.':'Prihlás sa menom a PINom, ktoré si zadal pri registrácii.'} Bez prihlásenia sa pokrok z tohto zariadenia anonymne (bez mena) zálohuje na server.</small></div>`;
  return `<div class="row"><span class="ic" style="color:var(--ok)">${I.check.replace('<svg','<svg width="24" height="24"')}</span><span class="t">Prihlásený: ${esc(C.meno||'')}${C.admin?' <span class="chip0">admin</span>':''}<small>${C.err?'Posledné uloženie zlyhalo – skúsim znova':C.last?'Pokrok sa ukladá automaticky · naposledy '+rel(C.last):'Pokrok sa ukladá automaticky'}</small></span></div>
  <button class="row" data-act="cSync" style="justify-content:center;color:var(--blue);font-weight:600">Uložiť teraz</button>
+ <button class="row" data-act="cPin" style="justify-content:center;color:var(--blue);font-weight:600">Zmeniť PIN</button>
+ <button class="row" data-act="cAll" style="justify-content:center;color:var(--blue);font-weight:600">Odhlásiť z ostatných zariadení</button>
  <button class="row danger" data-act="cLogout">Odhlásiť sa</button>`}
 
 /* ---------- sets ---------- */
@@ -882,6 +885,12 @@ const A={
    if(r.data)applyMerged(r.data);await cloudSync(true);rpc('zmaz_zariadenie',{p_id:C.dev}).catch(()=>{});renderMain(true);toast(cMode==='reg'?'Účet vytvorený – pokrok sa ukladá automaticky':'Prihlásený – pokrok načítaný')}
   catch(e){toast(e.message||'Nepodarilo sa');b.disabled=false;b.textContent=cMode==='reg'?'Vytvoriť účet':'Prihlásiť sa'}},
  cSync:b=>{b.textContent='Ukladám…';cloudSync()},
+ cPin:()=>sheet(`<h3>Zmeniť PIN</h3><p class="note">Po zmene sa odhlásiš zo všetkých ostatných zariadení. Na nich sa prihlásiš už novým PINom.</p><input class="inp pin" id="p_old" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Súčasný PIN" autocomplete="current-password"><input class="inp pin" id="p_new" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Nový PIN – 4 číslice" autocomplete="new-password"><input class="inp pin" id="p_new2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Nový PIN ešte raz" autocomplete="new-password"><button class="btn" data-act="cPinDo" style="margin-top:12px">Zmeniť PIN</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`),
+ cPinDo:async b=>{const o=$('#p_old').value.trim(),n=$('#p_new').value.trim(),n2=$('#p_new2').value.trim();
+  if(!/^[0-9]{4}$/.test(o)){toast('Zadaj súčasný PIN');return}if(!/^[0-9]{4}$/.test(n)){toast('Nový PIN musí mať 4 číslice');return}if(n!==n2){toast('Nové PINy sa nezhodujú');return}if(n===o){toast('Nový PIN je rovnaký ako súčasný');return}
+  b.disabled=true;b.textContent='Mením PIN…';try{const r=await rpc('zmen_pin',{p_token:C.token,p_stary:o,p_novy:n});C.token=r.token;csave();closeSheet();toast('PIN zmenený');renderMain(true)}catch(e){b.disabled=false;b.textContent='Zmeniť PIN';toast(String(e.message||e))}},
+ cAll:()=>sheet(`<h3>Odhlásiť z ostatných zariadení?</h3><p class="note">Na všetkých ostatných zariadeniach sa budeš musieť znova prihlásiť. Toto zariadenie ostane prihlásené a pokrok sa nestratí.</p><button class="btn" data-act="cAllDo">Odhlásiť ostatné</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`),
+ cAllDo:async b=>{b.disabled=true;try{await cloudSync(true);const r=await rpc('odhlas_vsade',{p_token:C.token});C.token=r.token;csave();closeSheet();toast('Ostatné zariadenia sú odhlásené')}catch(e){b.disabled=false;toast(String(e.message||e))}},
  cLogout:()=>sheet(`<h3>Odhlásiť sa?</h3><p class="note">Tvoj pokrok ostane uložený v účte. Z tohto zariadenia sa vymaže, aby sa nepomiešal s pokrokom iného človeka.</p><button class="btn" data-act="cLogoutDo">Odhlásiť sa</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`),
  cLogoutDo:async()=>{closeSheet();try{if(C.token)await rpc('uloz',{p_token:C.token,p_data:S})}catch(e){}C={dev:C.dev};csave();if(tab==='ad')tab='na';AD.list=null;const set=S.set;S={st:{},star:[],ex:[],days:{},tp:{},or:[],nt:{},set,v2:1};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderMain(true);toast('Odhlásený')},
  backup:()=>{let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}sheet(`<h3>Záloha pokroku</h3><p class="note">Skopíruj si tento kód a ulož ho napr. do poznámok. Obnovíš ho v Nastaveniach.</p><textarea class="ta" readonly id="bk">${code}</textarea><button class="btn" data-act="copyBk">Kopírovať kód</button><button class="btn sec" data-act="closeSheet">Zavrieť</button>`)},
