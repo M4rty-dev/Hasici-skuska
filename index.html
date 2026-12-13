@@ -396,6 +396,18 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 
 .ocard .msec{background:none;padding:12px 0 0;margin:0;border-top:1px solid var(--line);border-radius:0;animation:none}
 .ocard .msec:first-child{border-top:0;padding-top:0}
+@media (min-width:1000px){
+.tabs{left:16px;top:16px;bottom:16px;right:auto;width:220px;max-width:none;margin:0;flex-direction:column;justify-content:flex-start;gap:4px;border-radius:24px;padding:16px 10px}
+.tabs::before{content:"Hasičská skúška";font-weight:800;font-size:18px;letter-spacing:-.01em;padding:6px 14px 16px;color:var(--red)}
+.tabs button{flex:none!important;flex-direction:row;gap:12px;font-size:15px;padding:12px 14px;border-radius:14px;justify-content:flex-start}
+.tabs button svg{width:22px;height:22px}
+.wrap{max-width:900px;margin:0 auto 0 calc(252px + max(0px,(100vw - 1152px)/2));padding-bottom:48px}
+.page{left:252px;box-shadow:none}
+.lt{font-size:40px}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sheet{max-width:560px}
+.qq,.ans{font-size:18px}
+}
 </style>
 
 <script>
@@ -417,8 +429,9 @@ const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],[
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='2.0',VDATE='13. 12. 2026';
+const VER='2.1',VDATE='13. 12. 2026';
 const CHANGES=[
+ ['2.1','13. 12. 2026',['Rozloženie pre počítač: menu vľavo, širší obsah, Enter = ďalšia otázka']],
  ['2.0','13. 12. 2026',['Zmena PINu v Nastaveniach → Môj účet','Odhlásenie z ostatných zariadení','Lepšia ochrana účtov a servera proti zneužitiu']],
  ['1.9','13. 12. 2026',['Pokrok sa bez prihlásenia anonymne zálohuje na server podľa ID zariadenia']],
  ['1.8','13. 12. 2026',['Stav „nové“ premenovaný na „nepoznám“','Nová sekcia Vzhľad: farba, svetlý/tmavý režim, pozadie, veľkosť písma, animácie a úvodná obrazovka']],
@@ -928,7 +941,7 @@ document.addEventListener('keydown',e=>{const p=top();if((e.target.tagName==='IN
  if(e.key==='Escape'){if($('.sbg'))closeSheet();else if(p&&p.kind==='quiz'&&p.z.mode==='e')A.finishAsk();else if(p)pop();return}
  if(!p||p.kind!=='quiz'||$('.sbg'))return;const it=p.z.items[p.z.i],k='abc123'.indexOf(e.key.toLowerCase())%3;
  if(k>=0&&e.key.length===1){answer(p,it.o[k]);return}
- if(e.key==='ArrowRight'){e.preventDefault();go(p,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(p,-1)}});
+ if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();go(p,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(p,-1)}});
 renderMain();
 if(C.token)setTimeout(()=>cloudSync(true),1500);else setTimeout(anonSync,2500);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(C.token)cloudSync(true)}else cloudFlush()});
