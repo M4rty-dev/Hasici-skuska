@@ -414,8 +414,9 @@ const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],[
 const STL={n:['nové','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--red)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--red)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='1.7',VDATE='13. 12. 2026';
+const VER='1.7.1',VDATE='13. 12. 2026';
 const CHANGES=[
+ ['1.7.1','13. 12. 2026',['Ukladanie do účtu zapnuté (databáza Supabase)']],
  ['1.7','13. 12. 2026',['Účet s menom a 4-miestnym PINom v Nastaveniach – pokrok sa automaticky ukladá a je dostupný na každom zariadení']],
  ['1.6','13. 12. 2026',['Testové otázky doplnené na kľúčové body všetkých 60 podotázok – spolu 399 otázok','Pribudli otázky na rozdelenia, postupy, definície a „kto čo robí“','Vlastné otázky majú aj 6c (silný vietor) a 10c (grafické značky)']],
  ['1.5.3','13. 12. 2026',['Učivo podľa 6 tém ako súvislý text rozdelený do kapitol (s obsahom a režimom Učiť sa)']],
@@ -499,7 +500,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 
 
 /* ---------- cloud (Supabase, účty s menom a PINom) ---------- */
-const CLOUD_URL='',CLOUD_KEY='';
+const CLOUD_URL='https://oicpyoxnjnmlhinwxkze.supabase.co',CLOUD_KEY='sb_publishable_iYfdsO43_p-oz97sYNjQcA_9Tg97dTS';
 const cloudOn=()=>/^https:\/\//.test(CLOUD_URL)&&CLOUD_KEY.length>20;
 const CK='zp-ucet';let C={};
 try{const v=JSON.parse(localStorage.getItem(CK));if(v)C=v}catch(e){}
@@ -524,7 +525,7 @@ async function cloudSync(silent){if(syncing||!C.token||!cloudOn())return;syncing
  catch(e){C.err=String(e.message||e);if(/Neplatné prihlásenie/.test(C.err)){delete C.token;toast('Prihlás sa znova')}csave();if(!silent)toast('Uloženie zlyhalo: '+C.err)}finally{syncing=false}}
 function cloudAuto(){if(syncing||!C.token)return;clearTimeout(cTimer);cTimer=setTimeout(()=>cloudSync(true),3000)}
 function cloudHtml(){
- if(!cloudOn())return `<p class="note" style="margin:14px 16px">Ukladanie do účtu zatiaľ nie je zapnuté. Pokrok sa ukladá v tomto zariadení.</p>`;
+ if(!cloudOn())return `<p class="note" style="margin:14px 16px">Účet a automatické ukladanie fungujú v appke na <a href="https://m4rty-dev.github.io/Hasici-skuska/" target="_blank" rel="noopener" style="color:var(--red);font-weight:600">m4rty-dev.github.io/Hasici-skuska</a>. Tu sa pokrok ukladá len v tomto zariadení.</p>`;
  if(!C.token)return `<div class="srow"><div class="seg" role="group" style="margin-bottom:6px"><button data-act="cMode" data-m="login" aria-pressed="${cMode==='login'}">Prihlásiť sa</button><button data-act="cMode" data-m="reg" aria-pressed="${cMode==='reg'}">Zaregistrovať sa</button></div>
  <input class="inp" id="c_name" type="text" placeholder="Meno (napr. Marty)" autocomplete="username" maxlength="40" autocapitalize="words">
  <input class="inp pin" id="c_pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="PIN – 4 číslice" autocomplete="${cMode==='reg'?'new-password':'current-password'}">
