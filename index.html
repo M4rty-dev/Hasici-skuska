@@ -360,6 +360,16 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 .rec tr.hid td:not(:first-child){filter:blur(5px);transition:filter .4s}
 .rec .kv.hid:not(:has(span)){filter:none}
 .mat .lead{margin-bottom:14px}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}
+.toc .chip{white-space:nowrap}
+.uch{scroll-margin-top:76px}
+.uhd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.unum{width:28px;height:28px;border-radius:9px;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;flex:none}
+.mh.uh{margin:0;font-size:19px}.mh.uh::before{display:none}
+.usrc{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding:10px 0 10px;margin-top:4px}
+.ulink{color:var(--red);font-weight:600;font-size:13px;padding:4px 0}
+.uch .mh2{color:var(--ink);font-size:16px;margin:16px 0 6px}
+
 .mhero{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,#e2342b,#a8191b);color:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 26px rgba(214,40,40,.25);transition:transform .15s;animation:cardIn .45s both}
 .mhero:active{transform:scale(.98)}
 .mhi{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
@@ -401,9 +411,10 @@ const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],[
 const STL={n:['nové','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--red)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--red)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='1.5.2',VDATE='13. 12. 2026';
+const VER='1.5.3',VDATE='13. 12. 2026';
 const CHANGES=[
- ['1.5.2','13. 12. 2026',['Materiály: kategória Vypracované otázky a učivo rozdelené podľa tém']],
+ ['1.5.3','13. 12. 2026',['Učivo podľa 6 tém ako súvislý text rozdelený do kapitol (s obsahom a režimom Učiť sa)']],
+ ['1.5.2','13. 12. 2026',['Materiály: kategória Vypracované otázky a témy']],
  ['1.5','13. 12. 2026',['Aktualizované otázky podľa nového dokumentu: 1a, 2b, 4a, 4c, 5a, 6a, 18a, 18c, 19a','Nové testové otázky k protipovodňovému vozíku, AR 39 METZ ATEGO, skúškam hadíc a prúdnic','Pokrok sa pri aktualizáciách zachová pri nezmenených otázkach']],
  ['1.4','13. 12. 2026',['Obrázky a nákresy z vypracovaných otázok (1c, 2c, 4c, 5c, 9b, 10b, 10c, 13a, 17c) so zväčšením']],
  ['1.3','13. 12. 2026',['Prehľadnejšie materiály – sekcie, tabuľky, pojmy, zvýraznené hodnoty','Zobrazenie verzie a kontrola aktualizácií v Nastaveniach']],
@@ -543,7 +554,7 @@ function chart(H){const pts=H.slice(-20).map(e=>e.s/e.n*100),th=S.set.pass;
  return `<div class="chart">${yl}<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Graf úspešnosti posledných pokusov"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ok)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ok)" stop-opacity=".15"/></linearGradient></defs><g class="area"><path d="${d} L300,100 L0,100Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="var(--ok)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g><line x1="0" x2="300" y1="${100-th}" y2="${100-th}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"/></svg></div>`}
 V.ma=()=>`<h1 class="lt">Materiály</h1>
  <button class="mhero" data-act="matList"><span class="mhi">${I.doc.replace('stroke="var(--red)"','stroke="#fff"').replace('width="28" height="28"','width="34" height="34"')}</span><span class="mht"><b>Vypracované otázky</b><small>${M.length} tém · otázky 1–${NUMS.length} · a, b, c</small></span>${I.chev.replace('class="chev"','class="chev" style="color:#fff;opacity:.9"')}</button>
- <h2 class="gh">Učivo podľa tém</h2><div class="group">${CATS.map(c=>{const n=M.filter(m=>m.c===c.id).length;return row('matCat',`data-c="${c.id}"`,`<i class="cdot" style="background:${c.c}"></i>`,`${c.n}<small>${n} ${pl(n,'téma','témy','tém')} z vypracovaných otázok</small>`)}).join('')}</div>
+ <h2 class="gh">Učivo podľa tém</h2><div class="group">${CATS.map(c=>{const n=UCIVO[c.id].length;return row('ucivo',`data-c="${c.id}"`,`<i class="cdot" style="background:${c.c}"></i>`,`${c.n}<small>${n} kapitol · ${UCIVO[c.id].slice(0,3).map(x=>x[0].split(' – ')[0]).join(', ')}…</small>`)}).join('')}</div>
  <h2 class="gh">Ďalšie</h2><div class="group">${row('gloss','',I.abc,'Slovníček skratiek<small>'+GL.length+' skratiek z otázok</small>')}</div>
  <h2 class="gh">Súvisiaca legislatíva</h2><div class="group">${LAW.map(l=>`<a class="row" href="https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/${l[2]}/" target="_blank" rel="noopener"><span class="ic">${I.law}</span><span class="t">${esc(l[1][0].toUpperCase()+l[1].slice(1))}<small>${esc(l[0])} · Slov-Lex</small></span>${I.chev}</a>`).join('')}</div>
  <p class="note">Odkazy otvárajú platné znenie predpisov na portáli Slov-Lex.</p>`;
@@ -609,6 +620,21 @@ function openMat(id){push({kind:'mat',id,rec:false,render:p=>{const i=M.findInde
  ${rq.length?`<button class="btn" style="margin-top:20px" data-act="matPractice" data-id="${m.id}">Precvičiť ${rq.length} ${pl(rq.length,'otázku','otázky','otázok')} k téme</button>`:''}
  <div class="mnav">${pr?`<button class="btn sec" data-act="matGo" data-id="${pr.id}" data-d="-1">← ${pr.id}</button>`:''}${nx?`<button class="btn sec" data-act="matGo" data-id="${nx.id}" data-d="1">${nx.id} →</button>`:''}</div></div>`}})}
 function openMatCat(cid){const c=catOf(cid);push({kind:'ml',q:'',c:cid,render:p=>{const n=Q.filter(q=>q.c===cid).length;return `<div class="nbar"><button class="ib" data-act="back" aria-label="Späť">${I.back}</button><span class="mid">${esc(c.n)}</span><span class="sp"></span></div><div class="pw"><h1 class="ct" style="margin-top:12px">${esc(c.n)}</h1><label class="search">${I.search}<input data-in="m" type="search" placeholder="Hľadať v téme" value="${esc(p.q)}" aria-label="Hľadať"></label><div id="mc" style="margin-top:12px">${mList(p)}</div><button class="btn" style="margin-top:18px" data-act="list" data-set="${cid}">Precvičiť ${n} testových otázok z tejto témy</button></div>`}})}
+const UCIVO={
+ pr:[['Právne predpisy',['1a']],['Orgány štátnej správy',['2a']],['Druhy a úlohy hasičských jednotiek',['7c']],['Riadenie činnosti v hasičskej jednotke',['8a']],['Dokumentácia hasičskej jednotky',['8c']],['Dokumentácia hasenia – operatívne plány a karty',['11a']],['Riadiaci štáb',['9a']],['Riadenie zásahu a súčinnosť zložiek IZS',['17a']],['Právomoc a povinnosti veliteľa zásahu',['18c']],['Taktické a previerkové cvičenia',['14a']],['Osobná a vecná pomoc',['15a']],['Povodne – úlohy jednotiek a stupne povodňovej aktivity',['19c']]],
+ te:[['Iveco Daily',['1b']],['CAS 32 T 815',['3b']],['CAS 32 T 148',['7a']],['Automobily na špecifické požiare – PHA a PRHA',['14c']],['Výškové plošiny – PP 27 a AR 39',['6a']],['Hasičské prívesy',['5a']],['PPS 12 a prenosná striekačka PS 12 R',['8b']],['Kontrola a údržba hasičskej techniky',['15b']]],
+ vp:[['Hasiace prístroje',['2b']],['Sacie a tlakové príslušenstvo',['13b']],['Tlakové hadice a prúdnice',['18a']],['Penotvorné príslušenstvo',['12a']],['Tlakový ráz a pretlakový ventil',['10a']],['Hasičské čerpadlá',['16b']],['Hasičské vývevy',['20c']],['Skúšky armatúr a čerpadiel',['17b']],['Prenosné rebríky',['18b']],['Grafické značky',['10c']]],
+ hl:[['Horenie a požiar',['16c','2c#Pásma pri požiari']],['Rozdelenie a šírenie požiarov',['7b']],['Spôsoby prerušenia horenia',['12b']],['Ochladzovacie hasiace látky – voda',['5c']],['Zrieďovacie hasiace látky – CO₂',['4c']],['Izolačné hasiace látky – pena',['10b']],['Prerušenie chemickej reakcie – hasiace prášky',['14b']]],
+ ta:[['Činnosť jednotky od výjazdu po návrat',['3a']],['Povinnosti členov jednotky pri zásahu',['4a']],['Zásah v sťažených podmienkach',['4b','6c']],['Kyvadlová doprava vody',['1c']],['Diaľková doprava vody sériovým zapojením',['9b']],['Požiare v budovách',['19a']],['Lesné požiare',['20a']],['Požiare horľavých kvapalín – nafta, benzín, oleje',['11b']],['Nebezpečné látky – ADR, Kemlerov a UN kód',['13a']],['Ekologické havárie',['5b']]],
+ pp:[['Krvácanie',['3c']],['Popáleniny',['11c']],['Resuscitácia',['12c']],['Úraz elektrickým prúdom a nebezpečné plyny',['6b']],['Vyslobodzovanie, polohovanie a odsun zranených',['9c']],['Vplyv tepla, chladu a chemických látok',['20b']],['Bezpečnosť práce a VTZ',['13c']]]};
+function chBlocks(src){const out=[];src.forEach(s=>{const [id,sec]=s.split('#'),m=M.find(x=>x.id===id);if(!m)return;let on=!sec;m.x.forEach(b=>{if(sec&&b.t==='h')on=b.v===sec;if(!on)return;out.push(b.t==='h'?{t:'h3',v:b.v}:b)})});return out}
+function openUcivo(cid){const c=catOf(cid),CH=UCIVO[cid];push({kind:'uc',cid,rec:false,render:p=>{const n=Q.filter(q=>q.c===cid).length;
+ return `<div class="nbar"><button class="ib" data-act="back" aria-label="Späť">${I.back}</button><span class="mid">Učivo</span><button class="pill" data-act="recTog">${p.rec?'Čítať':'Učiť sa'}</button></div>
+ <div class="pw mat"><h1 class="ct" style="margin:12px 4px 6px;text-align:left">${esc(c.n)}</h1><p class="note" style="margin:0 4px 14px">${CH.length} kapitol${p.rec?' · povedz si učivo nahlas a odkrývaj body ťuknutím':''}</p>
+ <div class="toc">${CH.map((ch,i)=>`<button class="chip" data-act="toCh" data-i="${i}">${i+1}. ${esc(ch[0])}</button>`).join('')}</div>
+ ${p.rec?'':''}<div class="${p.rec?'rec':''}">${CH.map((ch,i)=>`<section class="msec uch" id="ch-${i}" style="animation-delay:${Math.min(i,5)*60}ms"><div class="uhd"><span class="unum" style="background:${c.c}">${i+1}</span><h3 class="mh uh">${esc(ch[0])}</h3></div>${blk(chBlocks(ch[1]),p.rec)}<div class="usrc">Zdroj: ${ch[1].map(s=>s.split('#')[0]).filter((v,j,a)=>a.indexOf(v)===j).map(id=>`<button class="ulink" data-act="mat" data-id="${id}">vypracovaná otázka ${id}</button>`).join(', ')}</div></section>`).join('')}</div>
+ ${p.rec?`<div class="rbar"><button class="btn sec" data-act="revNext">Odkryť ďalší bod</button><button class="btn sec" data-act="revAll">Odkryť všetko</button></div>`:''}
+ <button class="btn" style="margin-top:18px" data-act="list" data-set="${cid}">Precvičiť ${n} testových otázok z tejto témy</button></div>`}})}
 function openGloss(){push({kind:'gl',q:'',render:p=>`<div class="nbar"><button class="ib" data-act="back" aria-label="Späť">${I.back}</button><span class="mid">Slovníček skratiek</span><span class="sp"></span></div><div class="pw"><label class="search" style="margin-top:8px">${I.search}<input data-in="s" type="search" placeholder="Hľadať skratku" value="${esc(p.q)}" aria-label="Hľadať"></label><div id="gc" style="margin-top:12px">${gl(p)}</div></div>`})}
 const gl=p=>{const l=GL.filter(g=>!p.q||match(g.join(' '),p.q));return l.length?`<div class="group">${l.map(g=>`<div class="row gl2"><span class="t"><b>${hl(g[0],p.q)}</b> ${hl(g[1],p.q)}</span></div>`).join('')}</div>`:'<p class="empty">Nič sa nenašlo.</p>'};
 
@@ -751,7 +777,8 @@ const A={
  doRestore:()=>{try{const v=JSON.parse(decodeURIComponent(escape(atob($('#rs').value.trim()))));if(!v||typeof v!=='object'||!v.st)throw 0;S=Object.assign({st:{},star:[],ex:[],days:{},tp:{},or:[],nt:{}},v);S.set=Object.assign({},DSET,S.set||{});save();closeSheet();renderMain(true);toast('Pokrok obnovený')}catch(e){toast('Kód zálohy nie je platný')}},
  matGo:b=>{const p=top();p.id=b.dataset.id;p.dir=+b.dataset.d;p.draw();p.el.scrollTop=0},
  matPractice:b=>startQuiz(SETS['m'+b.dataset.id].f(),{title:'Otázka '+b.dataset.id}),
- matList:()=>openMatList(),matCat:b=>openMatCat(b.dataset.c),gloss:()=>openGloss(),
+ matList:()=>openMatList(),matCat:b=>openMatCat(b.dataset.c),ucivo:b=>openUcivo(b.dataset.c),
+ toCh:b=>{const p=top(),e=p.el.querySelector('#ch-'+b.dataset.i);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},gloss:()=>openGloss(),
  set:b=>{const k=b.dataset.k,v=b.dataset.v;S.set[k]=isNaN(+v)?v:+v;save();renderMain(true)},
  tog:b=>{const k=b.dataset.k;S.set[k]=!S.set[k];save();b.setAttribute('aria-checked',S.set[k]);vib(8)},
  askReset:b=>{const w=b.dataset.w,cat=w.startsWith('cat:')?catOf(w.slice(4)):null,T={st:['Vynulovať testové otázky?','Všetky testové otázky budú znova „nové“.'],or:['Vynulovať ústnu skúšku?','Zmažú sa hodnotenia všetkých tém aj zoznam odpovedí.'],nt:['Vymazať osnovy?','Zmažú sa všetky tvoje napísané osnovy.'],star:['Odstrániť hviezdičky?','Zruší sa označenie všetkých otázok.'],ex:['Vymazať históriu testov?','Zmažú sa všetky uložené testy.'],all:['Vynulovať úplne všetko?','Zmaže sa všetok pokrok, história, osnovy aj hviezdičky. Nastavenia ostanú.']}[w]||[`Vynulovať tému „${cat?cat.n:''}“?`,'Otázky tejto témy budú znova „nové“.'];
