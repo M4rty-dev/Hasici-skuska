@@ -1,6 +1,6 @@
 // Service worker: uloží appku do vyrovnávacej pamäte, aby fungovala aj bez internetu.
 // Pri každej novej verzii appky zvýš číslo v CACHE (napr. v2 -> v3), aby sa telefóny aktualizovali.
-const CACHE = 'hasicska-skuska-v2';
+const CACHE = 'hasicska-skuska-v1-3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
