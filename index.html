@@ -360,6 +360,8 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 .rec tr.hid td:not(:first-child){filter:blur(5px);transition:filter .4s}
 .rec .kv.hid:not(:has(span)){filter:none}
 .mat .lead{margin-bottom:14px}
+.inp{display:block;width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+
 .toc{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:none}.toc::-webkit-scrollbar{display:none}
 .toc .chip{white-space:nowrap}
 .uch{scroll-margin-top:76px}
@@ -411,8 +413,9 @@ const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],[
 const STL={n:['nové','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--red)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--red)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='1.6',VDATE='13. 12. 2026';
+const VER='1.7',VDATE='13. 12. 2026';
 const CHANGES=[
+ ['1.7','13. 12. 2026',['Cloudová záloha cez Supabase – prihlásenie a synchronizácia pokroku medzi zariadeniami']],
  ['1.6','13. 12. 2026',['Testové otázky doplnené na kľúčové body všetkých 60 podotázok – spolu 399 otázok','Pribudli otázky na rozdelenia, postupy, definície a „kto čo robí“','Vlastné otázky majú aj 6c (silný vietor) a 10c (grafické značky)']],
  ['1.5.3','13. 12. 2026',['Učivo podľa 6 tém ako súvislý text rozdelený do kapitol (s obsahom a režimom Učiť sa)']],
  ['1.5.2','13. 12. 2026',['Materiály: kategória Vypracované otázky a témy']],
@@ -433,7 +436,7 @@ try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')S=Ob
 S.set=Object.assign({},DSET,S.set||{});S.days=S.days||{};S.ex=S.ex||[];S.star=S.star||[];S.st=S.st||{};S.tp=S.tp||{};
 if(!S.v2){const st={};for(const k in S.st){const n=MIG[k];if(n)st[n]=S.st[k]}S.st=st;S.star=(S.star||[]).map(x=>MIG[x]).filter(Boolean);(S.ex||[]).forEach(e=>{if(e.items)e.items=e.items.map(([id,a,o])=>[MIG[id]||id,a,o])});S.v2=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S.or=S.or||[];S.nt=S.nt||{};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};if(typeof cloudAuto==='function')cloudAuto()};
 const dk=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const st=id=>S.st[id]||{r:0,w:0,l:null,k:0};
 const stat=id=>{const s=S.st[id];if(!s||s.l==null)return'n';if(s.l===0)return'x';return(s.k||1)>=2?'u':'l'};
@@ -492,6 +495,46 @@ function closeSheet(now){const b=$('.sbg');if(!b)return;if(now){b.remove();retur
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const c=document.createElement('canvas'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,dpr=devicePixelRatio||1;c.width=W*dpr;c.height=H*dpr;c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90';document.body.appendChild(c);x.scale(dpr,dpr);
  const cols=['#d62828','#f5b400','#1e9e52','#0a66d8','#ff8a3d','#fff'],P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*80,y:H*.35,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));const t0=performance.now();
  const f=t=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(t-t0<3000)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
+
+
+/* ---------- cloud (Supabase) ---------- */
+const CLOUD_URL='',CLOUD_KEY='';
+const CK='zp-cloud';let C={url:CLOUD_URL,key:CLOUD_KEY,auto:true};
+try{const v=JSON.parse(localStorage.getItem(CK));if(v)C=Object.assign(C,v)}catch(e){}
+if(CLOUD_URL&&!C.url)C.url=CLOUD_URL;if(CLOUD_KEY&&!C.key)C.key=CLOUD_KEY;
+const csave=()=>{try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}};
+let syncing=false,cTimer=null;
+async function capi(path,opt={},auth=true){const h={apikey:C.key,'Content-Type':'application/json'};if(auth&&C.ses)h.Authorization='Bearer '+C.ses.at;Object.assign(h,opt.headers||{});
+ const r=await fetch(C.url.replace(/\/+$/,'')+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok)throw new Error((j&&(j.msg||j.error_description||j.message||j.error))||('HTTP '+r.status));return j}
+function setSes(j){C.ses={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user&&j.user.id,email:j.user&&j.user.email};csave()}
+async function ensure(){if(!C.ses)throw new Error('Nie si prihlásený');if(Date.now()>C.ses.exp-60000){const j=await capi('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:C.ses.rt}},false);setSes(j)}}
+function mergeS(a,b){if(!b)return a;const o=JSON.parse(JSON.stringify(a));
+ for(const k in b.st||{}){const x=o.st[k],y=b.st[k];if(!x||(y.r+y.w)>(x.r+x.w))o.st[k]=y}
+ o.star=[...new Set([...(o.star||[]),...(b.star||[])])];
+ const ex=new Map();[...(o.ex||[]),...(b.ex||[])].forEach(e=>ex.set((e.t||e.d)+'|'+e.s+'|'+e.n,e));o.ex=[...ex.values()].sort((x,y)=>(x.t||0)-(y.t||0)).slice(-40);
+ o.days=o.days||{};for(const d in b.days||{}){const x=o.days[d]||{a:0,r:0},y=b.days[d];o.days[d]={a:Math.max(x.a,y.a),r:Math.max(x.r,y.r)}}
+ o.tp=o.tp||{};for(const k in b.tp||{}){const x=o.tp[k],y=b.tp[k];if(!x||(y.t||0)>(x.t||0))o.tp[k]=y}
+ const orr=new Map();[...(o.or||[]),...(b.or||[])].forEach(e=>orr.set(e.t+'|'+e.n,e));o.or=[...orr.values()].sort((x,y)=>x.t-y.t).slice(-100);
+ o.nt=Object.assign({},b.nt||{},o.nt||{});o.v2=1;return o}
+async function cloudSync(silent){if(syncing||!C.ses||!C.url||!C.key)return;syncing=true;try{await ensure();
+ const rows=await capi('/rest/v1/progress?select=data,updated_at&user_id=eq.'+C.ses.uid);
+ const remote=rows&&rows[0]?rows[0].data:null;const merged=mergeS(S,remote);const set=S.set;S=merged;S.set=set;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ await capi('/rest/v1/progress',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{user_id:C.ses.uid,data:S,updated_at:new Date().toISOString()}});
+ C.last=Date.now();C.err='';csave();if(!silent)toast('Synchronizované s cloudom');
+ if(!stack.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderMain(true)}
+ catch(e){C.err=String(e.message||e);csave();if(!silent)toast('Synchronizácia zlyhala: '+C.err)}finally{syncing=false}}
+function cloudAuto(){if(syncing||!C.auto||!C.ses)return;clearTimeout(cTimer);cTimer=setTimeout(()=>cloudSync(true),4000)}
+function cloudHtml(){
+ const note='<p class="note" style="margin:8px 16px 12px">Funguje v appke z GitHubu. V náhľade v Claude je pripojenie na iné servery zablokované.</p>';
+ if(!C.url||!C.key)return `<div class="srow"><span class="lab">Pripojenie k Supabase<small>Project URL a publishable key nájdeš v Supabase → Project Settings → API Keys</small></span><input class="inp" id="c_url" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off"><input class="inp" id="c_key" type="text" placeholder="sb_publishable_…" autocomplete="off"><button class="btn" data-act="cConn" style="margin-top:10px">Uložiť pripojenie</button></div>${note}`;
+ if(!C.ses)return `<div class="srow"><span class="lab">Prihlásenie<small>Rovnaký účet použi na všetkých zariadeniach</small></span><input class="inp" id="c_mail" type="email" placeholder="e-mail" autocomplete="email"><input class="inp" id="c_pw" type="password" placeholder="heslo (min. 6 znakov)" autocomplete="current-password"><div class="mnav"><button class="btn" data-act="cLogin">Prihlásiť</button><button class="btn sec" data-act="cSignup">Vytvoriť účet</button></div></div><button class="row" data-act="cReset" style="justify-content:center;color:var(--mut);font-size:14px">Zmeniť pripojenie k Supabase</button>${note}`;
+ return `<div class="row"><span class="ic" style="color:var(--ok)">${I.check.replace('<svg','<svg width="24" height="24"')}</span><span class="t">${esc(C.ses.email||'Prihlásený')}<small>${C.last?'Posledná synchronizácia '+rel(C.last):'Ešte nesynchronizované'}${C.err?' · chyba: '+esc(C.err):''}</small></span></div>
+ <button class="row" data-act="cSync" style="justify-content:center;color:var(--blue);font-weight:600">Synchronizovať teraz</button>
+ <div class="srow inl"><span class="lab">Automatická synchronizácia<small>po každej zmene a pri otvorení appky</small></span><button class="tog" role="switch" aria-checked="${!!C.auto}" data-act="cAuto" aria-label="Automatická synchronizácia"></button></div>
+ <button class="row danger" data-act="cLogout">Odhlásiť</button>`}
 
 /* ---------- sets ---------- */
 const SETS={all:{t:'Všetky otázky',f:()=>Q},unk:{t:'Neznáme otázky',f:()=>Q.filter(q=>stat(q.id)==='n')},hard:{t:'Ťažké otázky',f:()=>Q.filter(q=>st(q.id).w>0).sort((a,b)=>st(b.id).w-st(a.id).w)},star:{t:'S hviezdičkou',f:()=>Q.filter(q=>isStar(q.id))}};
@@ -576,7 +619,8 @@ V.na=()=>`<h1 class="lt">Nastavenia</h1>
  <h2 class="gh">Test nanečisto</h2><div class="group"><div class="srow"><span class="lab">Počet otázok</span>${seg('n',[[20,'20'],[25,'25'],[30,'30'],[40,'40']])}</div><div class="srow"><span class="lab">Časový limit</span>${seg('min',[[20,'20 min'],[30,'30 min'],[45,'45 min']])}</div><div class="srow"><span class="lab">Potrebná úspešnosť</span>${seg('pass',[[70,'70 %'],[80,'80 %'],[90,'90 %']])}</div><div class="srow inl"><span class="lab">Po zvolení odpovede ísť na ďalšiu</span>${tog('exAuto')}</div></div>
  <h2 class="gh">Precvičovanie testových otázok</h2><div class="group"><div class="srow"><span class="lab">Poradie otázok</span>${seg('order',[['r','Náhodne'],['s','Postupne']])}</div><div class="srow inl"><span class="lab">Chybné otázky zopakovať ešte v tom istom kole<small>kolo neskončí, kým ich nezodpovieš správne</small></span>${tog('rq')}</div><div class="srow inl"><span class="lab">Miešať poradie odpovedí</span>${tog('mix')}</div><div class="srow inl"><span class="lab">Po správnej odpovedi automaticky ďalej</span>${tog('auto')}</div><div class="srow inl"><span class="lab">V zoznamoch ukazovať správne odpovede<small>vypni, ak sa chceš skúšať aj pri prezeraní</small></span>${tog('showA')}</div><div class="srow inl"><span class="lab">Vibrácie<small>len na telefónoch, ktoré to podporujú</small></span>${tog('vib')}</div></div>
  <h2 class="gh">O aplikácii</h2><div class="group"><div class="row"><span class="ic">${I.flame.replace('<svg','<svg width="26" height="26" style="color:var(--red)"')}</span><span class="t">Verzia ${VER}<small>vydaná ${VDATE}</small></span></div>${row('changes','',I.doc,'Čo je nové')}<div class="row"><span class="ic">${I.q}</span><span class="t">Spustené ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'ako appka na ploche':'v prehliadači'}<small>${'serviceWorker' in navigator&&navigator.serviceWorker.controller?'offline režim zapnutý':'offline režim len v appke z GitHubu'}</small></span></div>${'serviceWorker' in navigator&&navigator.serviceWorker.controller?`<button class="row" data-act="update" style="justify-content:center;color:var(--blue);font-weight:600">Skontrolovať aktualizácie</button>`:''}</div>
- <h2 class="gh">Záloha</h2><div class="group">${row('backup','',I.doc,'Zálohovať pokrok<small>skopíruje kód s celým pokrokom</small>')}${row('restore','',I.law,'Obnoviť zo zálohy<small>vlož skopírovaný kód</small>')}</div>
+ <h2 class="gh">Cloudová záloha</h2><div class="group">${cloudHtml()}</div>
+ <h2 class="gh">Záloha kódom</h2><div class="group">${row('backup','',I.doc,'Zálohovať pokrok<small>skopíruje kód s celým pokrokom</small>')}${row('restore','',I.law,'Obnoviť zo zálohy<small>vlož skopírovaný kód</small>')}</div>
  <h2 class="gh">Vynulovať</h2><div class="group"><button class="row danger" data-act="resetCat">Vynulovať pokrok jednej témy…</button><button class="row danger" data-act="askReset" data-w="st">Vynulovať všetky testové otázky</button><button class="row danger" data-act="askReset" data-w="or">Vynulovať hodnotenia ústnej skúšky</button><button class="row danger" data-act="askReset" data-w="nt">Vymazať moje osnovy</button><button class="row danger" data-act="askReset" data-w="star">Odstrániť všetky hviezdičky</button><button class="row danger" data-act="askReset" data-w="ex">Vymazať históriu testov</button><button class="row danger" data-act="askReset" data-w="all" style="font-weight:800">Vynulovať úplne všetko</button></div>
  <p class="note">${M.length} vypracovaných tém v ${NUMS.length} otázkach a ${Q.length} testových otázok z nich. Stav testovej otázky: <b>viem</b> = 2× po sebe správne, <b>učím sa</b> = naposledy správne, <b>neviem</b> = naposledy zle. Stav môžeš zmeniť aj ručne ťuknutím na štítok. Pokrok sa ukladá len v tomto prehliadači, preto si ho občas zálohuj.</p>`;
 function renderMain(keep){const a=$('#app');a.innerHTML=V[tab]();if(tab==='ot'&&GQ)feed($('#gf'),GSR,GQ,null);if(!keep){a.classList.remove('fade');void a.offsetWidth;a.classList.add('fade');animateIn(a)}else settle(a);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'))}
@@ -773,6 +817,13 @@ const A={
  zoom:b=>{const o=document.createElement('div');o.className='zoom';o.innerHTML=`<button class="ib zx" aria-label="Zavrieť">${I.x}</button><div class="zin"><img src="${b.dataset.src}" alt=""><p>${b.dataset.alt}</p></div>`;document.body.appendChild(o);const zi=o.querySelector('img'),fit=()=>{zi.style.width=Math.max(Math.min(innerWidth-20,zi.naturalWidth),zi.naturalWidth/2)+'px'};zi.complete?fit():zi.addEventListener('load',fit);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('in')));o.addEventListener('click',e=>{if(e.target.closest('.zx')||!e.target.closest('img')){o.classList.remove('in');setTimeout(()=>o.remove(),300)}})},
  changes:()=>sheet(`<h3>Čo je nové</h3><p class="note">Aktuálna verzia ${VER}</p>${CHANGES.map(([v,d,l],i)=>`<div class="card" style="margin-bottom:10px;animation:cardIn .4s ${i*70}ms both"><b style="font-size:17px">Verzia ${v}</b> <span style="color:var(--mut);font-size:13px">· ${d}</span><ul class="ml" style="margin:8px 0 0">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}<button class="btn sec" data-act="closeSheet">Zavrieť</button>`),
  update:b=>{b.textContent='Kontrolujem…';navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).then(()=>caches.keys()).then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>{toast('Načítavam najnovšiu verziu…');setTimeout(()=>location.reload(),700)}).catch(()=>{b.textContent='Skontrolovať aktualizácie';toast('Aktualizácia sa nepodarila – skontroluj internet')})},
+ cConn:()=>{const u=$('#c_url').value.trim(),k=$('#c_key').value.trim();if(!/^https:\/\/.+/.test(u)||k.length<20){toast('Skontroluj URL a kľúč');return}C.url=u;C.key=k;csave();renderMain(true);toast('Pripojenie uložené')},
+ cReset:()=>{C.url=CLOUD_URL;C.key=CLOUD_KEY;delete C.ses;csave();renderMain(true)},
+ cLogin:async b=>{const m=$('#c_mail').value.trim(),p=$('#c_pw').value;if(!m||!p){toast('Zadaj e-mail a heslo');return}b.disabled=true;b.textContent='Prihlasujem…';try{setSes(await capi('/auth/v1/token?grant_type=password',{method:'POST',body:{email:m,password:p}},false));await cloudSync();renderMain(true)}catch(e){toast('Prihlásenie zlyhalo: '+e.message);b.disabled=false;b.textContent='Prihlásiť'}},
+ cSignup:async b=>{const m=$('#c_mail').value.trim(),p=$('#c_pw').value;if(!m||p.length<6){toast('Zadaj e-mail a heslo aspoň 6 znakov');return}b.disabled=true;try{const j=await capi('/auth/v1/signup',{method:'POST',body:{email:m,password:p}},false);if(j&&j.access_token){setSes(j);await cloudSync();renderMain(true)}else{toast('Účet vytvorený – potvrď e-mail a potom sa prihlás');b.disabled=false}}catch(e){toast('Registrácia zlyhala: '+e.message);b.disabled=false}},
+ cSync:b=>{b.textContent='Synchronizujem…';cloudSync()},
+ cAuto:b=>{C.auto=!C.auto;csave();b.setAttribute('aria-checked',C.auto)},
+ cLogout:()=>{delete C.ses;C.last=0;csave();renderMain(true);toast('Odhlásené – pokrok ostal v telefóne')},
  backup:()=>{let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}sheet(`<h3>Záloha pokroku</h3><p class="note">Skopíruj si tento kód a ulož ho napr. do poznámok. Obnovíš ho v Nastaveniach.</p><textarea class="ta" readonly id="bk">${code}</textarea><button class="btn" data-act="copyBk">Kopírovať kód</button><button class="btn sec" data-act="closeSheet">Zavrieť</button>`)},
  copyBk:b=>{const t=$('#bk');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Skopírované'),()=>{try{document.execCommand('copy');toast('Skopírované')}catch(e){toast('Označ text a skopíruj ho ručne')}})},
  restore:()=>sheet(`<h3>Obnoviť zo zálohy</h3><p class="note">Vlož kód zálohy. Súčasný pokrok sa nahradí.</p><textarea class="ta" id="rs" placeholder="Sem vlož kód…" aria-label="Kód zálohy"></textarea><button class="btn" data-act="doRestore">Obnoviť</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`),
@@ -802,6 +853,8 @@ document.addEventListener('keydown',e=>{const p=top();if((e.target.tagName==='IN
  if(k>=0&&e.key.length===1){answer(p,it.o[k]);return}
  if(e.key==='ArrowRight'){e.preventDefault();go(p,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(p,-1)}});
 renderMain();
+if(C.ses&&C.auto)setTimeout(()=>cloudSync(true),1500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&C.ses&&C.auto)cloudSync(true)});
 }
 </script>
 <script>

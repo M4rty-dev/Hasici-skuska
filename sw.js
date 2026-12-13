@@ -1,6 +1,6 @@
 // Service worker: uloží appku do vyrovnávacej pamäte, aby fungovala aj bez internetu.
 // Pri každej novej verzii appky zvýš číslo v CACHE (napr. v2 -> v3), aby sa telefóny aktualizovali.
-const CACHE = 'hasicska-skuska-v1-6';
+const CACHE = 'hasicska-skuska-v1-7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './img/10b.webp', './img/10c.webp', './img/13a-systemy.webp', './img/13a-tabula.webp', './img/17c.webp', './img/1c.webp', './img/2c.webp', './img/4c.webp', './img/5c.webp', './img/9b.webp'];
 
 self.addEventListener('install', e => {
@@ -14,6 +14,8 @@ self.addEventListener('activate', e => {
 // Najprv sieť (aby si mal vždy najnovšiu verziu), pri výpadku internetu uložená kópia.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Iné servery (napr. Supabase) neukladáme – len súbory appky
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then(r => {
       const copy = r.clone();
