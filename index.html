@@ -16,7 +16,8 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f4f4f7,#2c2c2e);--ink:light-dark(#111114,#f2f2f7);--mut:light-dark(#6e6e73,#98989f);--line:light-dark(#e5e5ea,#2f2f33);--red:#d62828;--bad:#d62828;--h1:#e2342b;--h2:#b51d1d;--h3:#a8191b;--rgb:214,40,40;--redbg:light-dark(#fdecec,#3b1515);--ok:light-dark(#1e9e52,#34c46a);--okbg:light-dark(#e5f6eb,#11301d);--or:light-dark(#d97b00,#f2a33a);--orbg:light-dark(#fff2dc,#3a2a0c);--blue:light-dark(#0a66d8,#4c9bff);--sel:light-dark(#e6f0ff,#16263f);--yel:light-dark(#fbf3cf,#2f2a12);--yelic:light-dark(#d9b400,#b89a20);--glass:light-dark(rgba(255,255,255,.82),rgba(28,28,30,.82));--sh:0 8px 30px rgba(0,0,0,.12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-acc=or]{--red:#e8590c;--h1:#f76707;--h2:#c2410c;--h3:#b4410a;--rgb:232,89,12}:root[data-acc=bl]{--red:#0a66d8;--h1:#2f80ed;--h2:#0b52b0;--h3:#0a4a9e;--rgb:10,102,216}:root[data-acc=gr]{--red:#1e9e52;--h1:#2bb062;--h2:#157a3e;--h3:#136e38;--rgb:30,158,82}:root[data-acc=te]{--red:#0d9488;--h1:#14b8a6;--h2:#0f766e;--h3:#0d6660;--rgb:13,148,136}:root[data-acc=pu]{--red:#7c3aed;--h1:#8b5cf6;--h2:#6425c9;--h3:#5b21b6;--rgb:124,58,237}:root[data-acc=pi]{--red:#db2777;--h1:#ec4899;--h2:#be185d;--h3:#a3154f;--rgb:219,39,119}:root[data-bg=gray]{--bg:light-dark(#f2f2f7,#141416);--card:light-dark(#fff,#232326);--card2:light-dark(#f4f4f7,#323236);--line:light-dark(#e5e5ea,#38383d)}body{zoom:var(--fz,1)}:root[data-fs='0.9']{--fz:.9}:root[data-fs='1.1']{--fz:1.1}:root[data-fs='1.2']{--fz:1.2}:root[data-anim=off] *,:root[data-anim=off] *::before,:root[data-anim=off] *::after{animation:none!important;transition:none!important}.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.sw{width:34px;height:34px;border-radius:50%;background:var(--c);position:relative;transition:transform .15s}.sw:active{transform:scale(.9)}.sw[aria-pressed=true]::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2.5px solid var(--c)}
+:root[data-acc=or]{--red:#e8590c;--h1:#f76707;--h2:#c2410c;--h3:#b4410a;--rgb:232,89,12}:root[data-acc=bl]{--red:#0a66d8;--h1:#2f80ed;--h2:#0b52b0;--h3:#0a4a9e;--rgb:10,102,216}:root[data-acc=gr]{--red:#1e9e52;--h1:#2bb062;--h2:#157a3e;--h3:#136e38;--rgb:30,158,82}:root[data-acc=te]{--red:#0d9488;--h1:#14b8a6;--h2:#0f766e;--h3:#0d6660;--rgb:13,148,136}:root[data-acc=pu]{--red:#7c3aed;--h1:#8b5cf6;--h2:#6425c9;--h3:#5b21b6;--rgb:124,58,237}:root[data-acc=pi]{--red:#db2777;--h1:#ec4899;--h2:#be185d;--h3:#a3154f;--rgb:219,39,119}:root[data-bg=gray]{--bg:light-dark(#f2f2f7,#141416);--card:light-dark(#fff,#232326);--card2:light-dark(#f4f4f7,#323236);--line:light-dark(#e5e5ea,#38383d)}body{zoom:var(--fz,1)}:root[data-fs='0.9']{--fz:.9}:root[data-fs='1.1']{--fz:1.1}:root[data-fs='1.2']{--fz:1.2}:root[data-anim=off] *,:root[data-anim=off] *::before,:root[data-anim=off] *::after{animation:none!important;transition:none!important}.tabs button[hidden]{display:none}.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;flex:none;text-transform:uppercase}.row.adr .t small{display:flex;gap:0 5px;flex-wrap:wrap}.adp{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;text-align:right;min-width:52px}.adp small{display:block;font-size:11px;font-weight:600;color:var(--mut)}.mbar{display:flex;height:5px;border-radius:5px;overflow:hidden;background:var(--card2);margin-top:6px}.mbar i{display:block;height:100%}.adh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.adh b{font-size:21px;display:block}.chip0{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--card2);color:var(--mut)}.adbars{display:flex;align-items:flex-end;gap:3px;height:54px;margin:6px 0 2px}.adbars i{flex:1;background:var(--red);border-radius:3px 3px 1px 1px;min-height:2px;opacity:.9}.adbars i.z{background:var(--line)}.ext{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.ext:first-child{border-top:0}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.sw{width:34px;height:34px;border-radius:50%;background:var(--c);position:relative;transition:transform .15s}.sw:active{transform:scale(.9)}.sw[aria-pressed=true]::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2.5px solid var(--c)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 body.lock{overflow:hidden}
@@ -82,6 +83,7 @@ mark{background:light-dark(#ffe58a,#6b5300);color:inherit;border-radius:3px;padd
 <button data-tab="sk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>Skúška</button>
 <button data-tab="ma"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="8.5" y="2.5" width="4" height="17.5" rx="1"/><path d="m14 5.2 3.7-1.1 3.3 15.1-3.7 1z"/></svg>Materiály</button>
 <button data-tab="st"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="11" width="5" height="10" rx="1.5"/><rect x="9.5" y="6" width="5" height="15" rx="1.5"/><rect x="16" y="2.5" width="5" height="18.5" rx="1.5"/></svg>Štatistiky</button>
+<button data-tab="ad" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6.2c0 5 3.4 9.4 8 10.8 4.6-1.4 8-5.8 8-10.8V5z"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="var(--glass-ink,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Admin</button>
 <button data-tab="na"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 2h3.4l.5 2.6a8 8 0 0 1 2 1.2l2.5-.9 1.7 3-2 1.7a8 8 0 0 1 0 2.4l2 1.7-1.7 3-2.5-.9a8 8 0 0 1-2 1.2l-.5 2.6h-3.4l-.5-2.6a8 8 0 0 1-2-1.2l-2.5.9-1.7-3 2-1.7a8 8 0 0 1 0-2.4l-2-1.7 1.7-3 2.5.9a8 8 0 0 1 2-1.2zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>Nastavenia</button>
 </nav>
 
@@ -415,8 +417,9 @@ const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],[
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='1.8',VDATE='13. 12. 2026';
+const VER='1.9',VDATE='13. 12. 2026';
 const CHANGES=[
+ ['1.9','13. 12. 2026',['Admin panel pre účet s admin oprávnením: prehľad pokroku všetkých, detail, nový PIN, mazanie','Pokrok sa bez prihlásenia anonymne zálohuje na server podľa ID zariadenia']],
  ['1.8','13. 12. 2026',['Stav „nové“ premenovaný na „nepoznám“','Nová sekcia Vzhľad: farba, svetlý/tmavý režim, pozadie, veľkosť písma, animácie a úvodná obrazovka']],
  ['1.7.2','13. 12. 2026',['Nová adresa: hasici.makol.eu']],
  ['1.7.1','13. 12. 2026',['Ukladanie do účtu zapnuté (databáza Supabase)']],
@@ -486,7 +489,7 @@ const star=on=>`<svg viewBox="0 0 24 24" fill="${on?'#f5b400':'none'}" stroke="$
 
 function donut(list,size,sw,center,light){
  const c=counts(list),n=list.length||1,R=(size-sw)/2,C=2*Math.PI*R,h=size/2;let off=0,segs='';
- [['u','var(--ok)'],['l','var(--or)'],['x','var(--red)']].forEach(([k,col])=>{const len=c[k]/n*C;if(len>0){segs+=`<circle class="seg" cx="${h}" cy="${h}" r="${R}" fill="none" stroke="${light&&k==='u'?'#fff':col}" stroke-width="${sw}" style="--d:${len.toFixed(2)} ${C.toFixed(2)};stroke-dashoffset:${(-off).toFixed(2)}"/>`;off+=len}});
+ [['u','var(--ok)'],['l','var(--or)'],['x','var(--bad)']].forEach(([k,col])=>{const len=c[k]/n*C;if(len>0){segs+=`<circle class="seg" cx="${h}" cy="${h}" r="${R}" fill="none" stroke="${light&&k==='u'?'#fff':col}" stroke-width="${sw}" style="--d:${len.toFixed(2)} ${C.toFixed(2)};stroke-dashoffset:${(-off).toFixed(2)}"/>`;off+=len}});
  return `<div class="donut anim" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${R}" fill="none" stroke="${light?'rgba(255,255,255,.25)':'var(--line)'}" stroke-width="${sw}"/>${segs}</svg><div class="dc">${center||''}</div></div>`}
 function pdonut(p,col,size,center){const sw=Math.round(size*.15),R=(size-sw)/2,C=2*Math.PI*R,h=size/2;
  return `<div class="donut anim" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${R}" fill="none" stroke="var(--line)" stroke-width="${sw}"/>${p>0?`<circle class="seg" cx="${h}" cy="${h}" r="${R}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" style="--d:${(p/100*C).toFixed(2)} ${C.toFixed(2)}"/>`:''}</svg><div class="dc">${center}</div></div>`}
@@ -510,6 +513,13 @@ const cloudOn=()=>/^https:\/\//.test(CLOUD_URL)&&CLOUD_KEY.length>20;
 const CK='zp-ucet';let C={};
 try{const v=JSON.parse(localStorage.getItem(CK));if(v)C=v}catch(e){}
 const csave=()=>{try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}};
+const uuid4=()=>{try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)};
+if(!C.dev){C.dev=uuid4();csave()}
+const isAdm=()=>!!(C.token&&C.admin&&cloudOn());
+function devDesc(){const u=navigator.userAgent,os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Macintosh/.test(u)?'Mac':/Windows/.test(u)?'Windows':/Linux/.test(u)?'Linux':'Zariadenie',br=/Edg/.test(u)?'Edge':/CriOS|Chrome/.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'',pwa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;return os+(br?' · '+br:'')+(pwa?' · appka':'')+' · '+C.dev.slice(0,4)}
+const hasProg=()=>Object.keys(S.st||{}).length||Object.keys(S.tp||{}).length||(S.ex||[]).length;
+let aBusy=false;
+async function anonSync(){if(aBusy||C.token||!cloudOn()||!hasProg())return;aBusy=true;try{await rpc('uloz_zariadenie',{p_id:C.dev,p_popis:devDesc(),p_data:S});C.alast=Date.now();csave()}catch(e){}finally{aBusy=false}}
 let syncing=false,cTimer=null,cMode='login';
 async function rpc(fn,args){const r=await fetch(CLOUD_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CLOUD_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
@@ -524,11 +534,12 @@ function mergeS(a,b){if(!b)return a;const o=JSON.parse(JSON.stringify(a));o.st=o
  o.nt=Object.assign({},b.nt||{},o.nt||{});o.v2=1;return o}
 function applyMerged(remote){const set=S.set;S=mergeS(S,remote);S.set=set;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 async function cloudSync(silent){if(syncing||!C.token||!cloudOn())return;syncing=true;try{
- const r=await rpc('nacitaj',{p_token:C.token});applyMerged(r&&r.data);
+ const r=await rpc('nacitaj',{p_token:C.token});applyMerged(r&&r.data);if(r&&'admin' in r){const was=!!C.admin;C.admin=!!r.admin;if(was!==C.admin&&!C.admin&&tab==='ad')tab='na'}
  await rpc('uloz',{p_token:C.token,p_data:S});C.last=Date.now();C.err='';csave();if(!silent)toast('Pokrok uložený');
  if(!stack.length&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))renderMain(true)}
  catch(e){C.err=String(e.message||e);if(/Neplatné prihlásenie/.test(C.err)){delete C.token;toast('Prihlás sa znova')}csave();if(!silent)toast('Uloženie zlyhalo: '+C.err)}finally{syncing=false}}
-function cloudAuto(){if(syncing||!C.token)return;clearTimeout(cTimer);cTimer=setTimeout(()=>cloudSync(true),3000)}
+function cloudAuto(){if(!cloudOn())return;clearTimeout(cTimer);if(C.token){if(!syncing)cTimer=setTimeout(()=>cloudSync(true),3000)}else cTimer=setTimeout(anonSync,4000)}
+function cloudFlush(){if(!cTimer)return;clearTimeout(cTimer);cTimer=null;C.token?cloudSync(true):anonSync()}
 function cloudHtml(){
  if(!cloudOn())return `<p class="note" style="margin:14px 16px">Účet a automatické ukladanie fungujú v appke na <a href="https://hasici.makol.eu/" target="_blank" rel="noopener" style="color:var(--red);font-weight:600">hasici.makol.eu</a>. Tu sa pokrok ukladá len v tomto zariadení.</p>`;
  if(!C.token)return `<div class="srow"><div class="seg" role="group" style="margin-bottom:6px"><button data-act="cMode" data-m="login" aria-pressed="${cMode==='login'}">Prihlásiť sa</button><button data-act="cMode" data-m="reg" aria-pressed="${cMode==='reg'}">Zaregistrovať sa</button></div>
@@ -536,8 +547,8 @@ function cloudHtml(){
  <input class="inp pin" id="c_pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="PIN – 4 číslice" autocomplete="${cMode==='reg'?'new-password':'current-password'}">
  ${cMode==='reg'?'<input class="inp pin" id="c_pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="PIN ešte raz" autocomplete="new-password">':''}
  <button class="btn" data-act="cGo" style="margin-top:12px">${cMode==='reg'?'Vytvoriť účet':'Prihlásiť sa'}</button>
- <small style="display:block;margin-top:10px">${cMode==='reg'?'Po registrácii sa tvoj pokrok bude automaticky ukladať a nájdeš ho na každom zariadení, kde sa prihlásiš.':'Prihlás sa menom a PINom, ktoré si zadal pri registrácii.'}</small></div>`;
- return `<div class="row"><span class="ic" style="color:var(--ok)">${I.check.replace('<svg','<svg width="24" height="24"')}</span><span class="t">Prihlásený: ${esc(C.meno||'')}<small>${C.err?'Posledné uloženie zlyhalo – skúsim znova':C.last?'Pokrok sa ukladá automaticky · naposledy '+rel(C.last):'Pokrok sa ukladá automaticky'}</small></span></div>
+ <small style="display:block;margin-top:10px">${cMode==='reg'?'Po registrácii sa tvoj pokrok bude automaticky ukladať a nájdeš ho na každom zariadení, kde sa prihlásiš.':'Prihlás sa menom a PINom, ktoré si zadal pri registrácii.'} Bez prihlásenia sa pokrok z tohto zariadenia anonymne (bez mena) zálohuje na server.</small></div>`;
+ return `<div class="row"><span class="ic" style="color:var(--ok)">${I.check.replace('<svg','<svg width="24" height="24"')}</span><span class="t">Prihlásený: ${esc(C.meno||'')}${C.admin?' <span class="chip0">admin</span>':''}<small>${C.err?'Posledné uloženie zlyhalo – skúsim znova':C.last?'Pokrok sa ukladá automaticky · naposledy '+rel(C.last):'Pokrok sa ukladá automaticky'}</small></span></div>
  <button class="row" data-act="cSync" style="justify-content:center;color:var(--blue);font-weight:600">Uložiť teraz</button>
  <button class="row danger" data-act="cLogout">Odhlásiť sa</button>`}
 
@@ -630,7 +641,45 @@ V.na=()=>`<h1 class="lt">Nastavenia</h1>
  <h2 class="gh">Záloha kódom</h2><div class="group">${row('backup','',I.doc,'Zálohovať pokrok<small>skopíruje kód s celým pokrokom</small>')}${row('restore','',I.law,'Obnoviť zo zálohy<small>vlož skopírovaný kód</small>')}</div>
  <h2 class="gh">Vynulovať</h2><div class="group"><button class="row danger" data-act="resetCat">Vynulovať pokrok jednej témy…</button><button class="row danger" data-act="askReset" data-w="st">Vynulovať všetky testové otázky</button><button class="row danger" data-act="askReset" data-w="or">Vynulovať hodnotenia ústnej skúšky</button><button class="row danger" data-act="askReset" data-w="nt">Vymazať moje osnovy</button><button class="row danger" data-act="askReset" data-w="star">Odstrániť všetky hviezdičky</button><button class="row danger" data-act="askReset" data-w="ex">Vymazať históriu testov</button><button class="row danger" data-act="askReset" data-w="all" style="font-weight:800">Vynulovať úplne všetko</button></div>
  <p class="note">${M.length} vypracovaných tém v ${NUMS.length} otázkach a ${Q.length} testových otázok z nich. Stav testovej otázky: <b>viem</b> = 2× po sebe správne, <b>učím sa</b> = naposledy správne, <b>neviem</b> = naposledy zle. Stav môžeš zmeniť aj ručne ťuknutím na štítok. Bez účtu sa pokrok ukladá len v tomto zariadení – prihlás sa v časti Môj účet alebo si ho občas zálohuj.</p>`;
-function renderMain(keep){const a=$('#app');a.innerHTML=V[tab]();if(tab==='ot'&&GQ)feed($('#gf'),GSR,GQ,null);if(!keep){a.classList.remove('fade');void a.offsetWidth;a.classList.add('fade');animateIn(a)}else settle(a);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'))}
+
+/* ---------- admin panel ---------- */
+const AD={list:null,err:'',loading:false,t:0,f:'all',o:'act'};
+async function adLoad(){if(AD.loading||!isAdm())return;AD.loading=true;AD.err='';try{const r=await rpc('admin_prehlad',{p_token:C.token});AD.list=(r||[]).map(u=>Object.assign(u,{x:adStats(u.d||{}),ts:Date.parse(u.upravene)||0}));AD.t=Date.now()}catch(e){AD.err=String(e.message||e);if(/oprávnenie/.test(AD.err)){C.admin=false;csave()}}finally{AD.loading=false;if(tab==='ad'||!isAdm())renderMain(true)}}
+function adStats(d){const sst=d.st||{},c={u:0,l:0,x:0,n:0};let r=0,w=0;
+ Q.forEach(q=>{const s=sst[q.id];const k=!s||s.l==null?'n':+s.l===0?'x':(s.k||1)>=2?'u':'l';c[k]++;if(s){r+=s.r||0;w+=s.w||0}});
+ const days=d.days||{};let a7=0,aT=0;for(let i=0;i<7;i++){const x=new Date();x.setDate(x.getDate()-i);a7+=(days[dk(x)]||{}).a||0}for(const k in days)aT+=(days[k]||{}).a||0;
+ const tp=d.tp||{},o=[0,0,0];M.forEach(m=>{const t=tp[m.id];if(t&&t.r!=null&&o[t.r]!=null)o[t.r]++});
+ const ex=Array.isArray(d.ex)?d.ex:[];return{c,p:Math.round(c.u/Q.length*100),acc:r+w?Math.round(r/(r+w)*100):null,a7,aT,ex,o,days,sst}}
+const cap=t=>t?t[0].toUpperCase()+t.slice(1):'';const adName=u=>u.typ==='ucet'?esc(cap(u.meno)):'Bez účtu';
+const adCol=p=>p>=70?'var(--ok)':p>=35?'var(--or)':p>0?'var(--bad)':'var(--mut)';
+const mbar=c=>{const n=Q.length;return `<div class="mbar">${[['u','var(--ok)'],['l','var(--or)'],['x','var(--bad)']].map(([k,col])=>`<i style="width:${c[k]/n*100}%;background:${col}"></i>`).join('')}</div>`};
+V.ad=()=>{if(!AD.list&&!AD.loading&&!AD.err)setTimeout(adLoad,0);
+ const L=AD.list||[],now=Date.now(),acc=L.filter(u=>u.typ==='ucet'),dev=L.filter(u=>u.typ!=='ucet'),
+  today=L.filter(u=>u.ts>=new Date().setHours(0,0,0,0)).length,w7=L.filter(u=>now-u.ts<7*864e5).length;
+ let l=AD.f==='ucet'?acc:AD.f==='dev'?dev:L;l=l.slice().sort(AD.o==='best'?(a,b)=>b.x.p-a.x.p||b.x.c.l-a.x.c.l:AD.o==='a7'?(a,b)=>b.x.a7-a.x.a7:(a,b)=>b.ts-a.ts);
+ const sg=(k,o)=>`<div class="seg" role="group">${o.map(([v,t])=>`<button data-act="adSet" data-k="${k}" data-v="${v}" aria-pressed="${AD[k]===v}">${t}</button>`).join('')}</div>`;
+ return `<h1 class="lt">Admin</h1>
+ <div class="tiles"><div class="tile"><b>${acc.length}</b><small>${pl(acc.length,'účet','účty','účtov')}</small></div><div class="tile"><b>${dev.length}</b><small>bez účtu</small></div><div class="tile"><b>${today}</b><small>aktívni dnes</small></div><div class="tile"><b>${w7}</b><small>aktívni za 7 dní</small></div></div>
+ <div class="group" style="margin-top:16px"><div class="srow"><span class="lab">Zobraziť</span>${sg('f',[['all','Všetci'],['ucet','Účty'],['dev','Bez účtu']])}</div><div class="srow"><span class="lab">Zoradiť</span>${sg('o',[['act','Posledná aktivita'],['best','Najviac vie'],['a7','Najaktívnejší']])}</div></div>
+ <h2 class="gh">${AD.loading&&!AD.list?'Načítavam…':l.length+' '+pl(l.length,'záznam','záznamy','záznamov')}</h2>
+ ${AD.err?`<p class="note" style="color:var(--bad)">Chyba: ${esc(AD.err)}</p>`:''}
+ <div class="group">${l.map(u=>{const i=L.indexOf(u),x=u.x;return `<button class="row adr" data-act="adUser" data-i="${i}"><span class="av" style="background:${u.typ==='ucet'?adCol(x.p):'var(--mut)'}">${u.typ==='ucet'?esc((u.meno||'?')[0]):'?'}</span><span class="t" style="flex:1;min-width:0">${adName(u)}${u.admin?' <span class="chip0">admin</span>':''}${u.zamknute?' <span class="chip0" style="color:var(--bad)">zamknutý</span>':''}<small><span>${rel(u.ts)}</span><span>· ${x.a7} odp. za 7 dní</span>${u.typ!=='ucet'?`<span>· ${esc(u.meno||'')}</span>`:''}</small>${mbar(x.c)}</span><span class="adp" style="color:${adCol(x.p)}">${x.p} %<small>viem</small></span></button>`}).join('')||(AD.list?'<p class="empty">Zatiaľ nikto.</p>':'')}</div>
+ <button class="row" data-act="adRefresh" style="justify-content:center;color:var(--red);font-weight:600;margin-top:10px">Obnoviť${AD.t?' · načítané '+rel(AD.t):''}</button>
+ <p class="note">Prehľad vidí len účet s admin oprávnením – overuje ho server. Záznamy „Bez účtu“ sú zariadenia, kde sa nikto neprihlásil; po prihlásení sa ich pokrok presunie do účtu.</p>`};
+function adDetail(u){const x=u.x,c=x.c,ex=x.ex.slice(-5).reverse(),days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return(x.days[dk(d)]||{}).a||0}),mx=Math.max(1,...days),i=AD.list.indexOf(u);
+ const passN=x.ex.filter(e=>e.pass).length;
+ return `<div class="adh"><span class="av" style="background:${u.typ==='ucet'?adCol(x.p):'var(--mut)'}">${u.typ==='ucet'?esc((u.meno||'?')[0]):'?'}</span><span><b>${adName(u)}</b><small style="color:var(--mut)">${u.typ==='ucet'?'účet':esc(u.meno||'')} · vytvorené ${new Date(u.vytvorene).toLocaleDateString('sk-SK')} · aktivita ${rel(u.ts)}</small></span></div>
+ <div class="q4" style="margin:4px 0 6px">${['u','l','x','n'].map(k=>`<div><b style="color:${k==='n'?'var(--mut)':STL[k][1]}">${c[k]}</b><small>${STL[k][0]}</small></div>`).join('')}</div>${mbar(c)}
+ <div class="ext" style="margin-top:12px;border-top:0"><span>Úspešnosť odpovedí</span><b>${x.acc==null?'–':x.acc+' %'}</b></div><div class="ext"><span>Odpovedí spolu / za 7 dní</span><b>${x.aT} / ${x.a7}</b></div>
+ <div class="ext"><span>Testy nanečisto</span><b>${x.ex.length}${x.ex.length?' · prospel '+passN+'×':''}</b></div>
+ ${ex.map(e=>`<div class="ext" style="font-size:14px;color:var(--mut)"><span>${e.t?new Date(e.t).toLocaleDateString('sk-SK'):''}</span><span style="color:${e.pass?'var(--ok)':'var(--bad)'};font-weight:700">${e.s}/${e.n} ${e.pass?'✓':'✗'}</span></div>`).join('')}
+ <div class="ext"><span>Ústna skúška (z ${M.length} tém)</span><b><span style="color:var(--ok)">${x.o[2]}</span> · <span style="color:var(--or)">${x.o[1]}</span> · <span style="color:var(--bad)">${x.o[0]}</span></b></div>
+ <h3 style="margin:16px 0 6px;font-size:16px;text-align:left">Podľa témy</h3>${CATS.map(cc=>{const l=Q.filter(q=>q.c===cc.id),u2=l.filter(q=>{const s=x.sst[q.id];return s&&+s.l===1&&(s.k||1)>=2}).length,p=Math.round(u2/l.length*100);return `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${cc.n}</span><b>${p} %</b></div><div class="mbar"><i style="width:${p}%;background:${cc.c}"></i></div></div>`}).join('')}
+ <h3 style="margin:16px 0 0;font-size:16px;text-align:left">Aktivita za 14 dní</h3><div class="adbars">${days.map(a=>`<i class="${a?'':'z'}" style="height:${Math.max(4,a/mx*100)}%" title="${a}"></i>`).join('')}</div>
+ ${u.typ==='ucet'&&!u.admin?`<button class="btn sec" data-act="adPin" data-i="${i}" style="margin-top:16px">Nastaviť nový PIN${u.zamknute?' a odomknúť':''}</button>`:''}
+ ${u.admin?'':`<button class="btn sec danger" data-act="adDel" data-i="${i}">${u.typ==='ucet'?'Zmazať účet':'Zmazať záznam zariadenia'}</button>`}
+ <button class="btn sec" data-act="closeSheet">Zavrieť</button>`}
+function renderMain(keep){if(tab==='ad'&&!isAdm())tab='na';const ab=$('#tabs [data-tab=ad]');if(ab)ab.hidden=!isAdm();const a=$('#app');a.innerHTML=V[tab]();if(tab==='ot'&&GQ)feed($('#gf'),GSR,GQ,null);if(!keep){a.classList.remove('fade');void a.offsetWidth;a.classList.add('fade');animateIn(a)}else settle(a);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'))}
 
 /* ---------- list page ---------- */
 function openList(key){push({kind:'list',key,f:'all',q:'',render:rList,mount:lcards,refresh:p=>{const b=$('#lc',p.el),c=$('.chips',p.el),cs=c?c.scrollLeft:0;p.keepN=b?b._n:0;p.quiet();p.keepN=0;const c2=$('.chips',p.el);if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=cs;c2.style.scrollBehavior=''}}})}
@@ -829,12 +878,12 @@ const A={
   if(name.length<2){toast('Zadaj meno (aspoň 2 znaky)');return}if(!/^[0-9]{4}$/.test(pin)){toast('PIN musí mať 4 číslice');return}
   if(cMode==='reg'&&$('#c_pin2').value.trim()!==pin){toast('PINy sa nezhodujú');return}
   b.disabled=true;b.textContent=cMode==='reg'?'Vytváram účet…':'Prihlasujem…';
-  try{const r=await rpc(cMode==='reg'?'registracia':'prihlasenie',{p_meno:name,p_pin:pin});C={token:r.token,meno:name,last:0};csave();
-   if(r.data)applyMerged(r.data);await cloudSync(true);renderMain(true);toast(cMode==='reg'?'Účet vytvorený – pokrok sa ukladá automaticky':'Prihlásený – pokrok načítaný')}
+  try{const r=await rpc(cMode==='reg'?'registracia':'prihlasenie',{p_meno:name,p_pin:pin});C={token:r.token,meno:name,admin:!!r.admin,dev:C.dev,last:0};csave();
+   if(r.data)applyMerged(r.data);await cloudSync(true);rpc('zmaz_zariadenie',{p_id:C.dev}).catch(()=>{});renderMain(true);toast(cMode==='reg'?'Účet vytvorený – pokrok sa ukladá automaticky':'Prihlásený – pokrok načítaný')}
   catch(e){toast(e.message||'Nepodarilo sa');b.disabled=false;b.textContent=cMode==='reg'?'Vytvoriť účet':'Prihlásiť sa'}},
  cSync:b=>{b.textContent='Ukladám…';cloudSync()},
  cLogout:()=>sheet(`<h3>Odhlásiť sa?</h3><p class="note">Tvoj pokrok ostane uložený v účte. Z tohto zariadenia sa vymaže, aby sa nepomiešal s pokrokom iného človeka.</p><button class="btn" data-act="cLogoutDo">Odhlásiť sa</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`),
- cLogoutDo:async()=>{closeSheet();try{if(C.token)await rpc('uloz',{p_token:C.token,p_data:S})}catch(e){}C={};csave();const set=S.set;S={st:{},star:[],ex:[],days:{},tp:{},or:[],nt:{},set,v2:1};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderMain(true);toast('Odhlásený')},
+ cLogoutDo:async()=>{closeSheet();try{if(C.token)await rpc('uloz',{p_token:C.token,p_data:S})}catch(e){}C={dev:C.dev};csave();if(tab==='ad')tab='na';AD.list=null;const set=S.set;S={st:{},star:[],ex:[],days:{},tp:{},or:[],nt:{},set,v2:1};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderMain(true);toast('Odhlásený')},
  backup:()=>{let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}sheet(`<h3>Záloha pokroku</h3><p class="note">Skopíruj si tento kód a ulož ho napr. do poznámok. Obnovíš ho v Nastaveniach.</p><textarea class="ta" readonly id="bk">${code}</textarea><button class="btn" data-act="copyBk">Kopírovať kód</button><button class="btn sec" data-act="closeSheet">Zavrieť</button>`)},
  copyBk:b=>{const t=$('#bk');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Skopírované'),()=>{try{document.execCommand('copy');toast('Skopírované')}catch(e){toast('Označ text a skopíruj ho ručne')}})},
  restore:()=>sheet(`<h3>Obnoviť zo zálohy</h3><p class="note">Vlož kód zálohy. Súčasný pokrok sa nahradí.</p><textarea class="ta" id="rs" placeholder="Sem vlož kód…" aria-label="Kód zálohy"></textarea><button class="btn" data-act="doRestore">Obnoviť</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`),
@@ -843,6 +892,13 @@ const A={
  matPractice:b=>startQuiz(SETS['m'+b.dataset.id].f(),{title:'Otázka '+b.dataset.id}),
  matList:()=>openMatList(),matCat:b=>openMatCat(b.dataset.c),ucivo:b=>openUcivo(b.dataset.c),
  toCh:b=>{const p=top(),e=p.el.querySelector('#ch-'+b.dataset.i);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},gloss:()=>openGloss(),
+ adSet:b=>{AD[b.dataset.k]=b.dataset.v;renderMain(true);vib(8)},
+ adRefresh:()=>{AD.err='';adLoad();toast('Načítavam…')},
+ adUser:b=>sheet(adDetail(AD.list[+b.dataset.i])),
+ adPin:b=>{const u=AD.list[+b.dataset.i];sheet(`<h3>Nový PIN pre „${esc(cap(u.meno))}“</h3><p class="note">Používateľ sa potom prihlási týmto PINom. Účet sa zároveň odomkne.</p><input class="inp pin" id="ad_pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Nový PIN – 4 číslice"><button class="btn" data-act="adPinDo" data-i="${b.dataset.i}" style="margin-top:12px">Uložiť PIN</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`)},
+ adPinDo:async b=>{const u=AD.list[+b.dataset.i],pin=$('#ad_pin').value.trim();if(!/^[0-9]{4}$/.test(pin)){toast('PIN musí mať 4 číslice');return}b.disabled=true;try{await rpc('admin_pin',{p_token:C.token,p_id:u.id,p_pin:pin});closeSheet();toast('PIN zmenený');adLoad()}catch(e){b.disabled=false;toast('Chyba: '+(e.message||e))}},
+ adDel:b=>{const u=AD.list[+b.dataset.i];sheet(`<h3>${u.typ==='ucet'?`Zmazať účet „${esc(cap(u.meno))}“?`:'Zmazať záznam zariadenia?'}</h3><p class="note">${u.typ==='ucet'?'Účet aj pokrok uložený na serveri sa natrvalo zmažú. Pokrok v zariadení používateľa ostane, kým sa neodhlási.':'Záznam sa zmaže. Ak zariadenie appku znova použije, vytvorí sa nový.'}</p><button class="btn" style="background:var(--bad)" data-act="adDelDo" data-i="${b.dataset.i}">Zmazať</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`)},
+ adDelDo:async b=>{const u=AD.list[+b.dataset.i];b.disabled=true;try{await rpc('admin_zmaz',{p_token:C.token,p_typ:u.typ,p_id:u.id});closeSheet();toast('Zmazané');adLoad()}catch(e){b.disabled=false;toast('Chyba: '+(e.message||e))}},
  set:b=>{const k=b.dataset.k,v=b.dataset.v;S.set[k]=isNaN(+v)?v:+v;save();applyLook();renderMain(true);vib(8)},
  lookReset:()=>{['theme','acc','bg','fs','anim','start'].forEach(k=>S.set[k]=DSET[k]);save();applyLook();renderMain(true);toast('Vzhľad obnovený')},
  tog:b=>{const k=b.dataset.k;S.set[k]=!S.set[k];save();b.setAttribute('aria-checked',S.set[k]);vib(8)},
@@ -865,8 +921,8 @@ document.addEventListener('keydown',e=>{const p=top();if((e.target.tagName==='IN
  if(k>=0&&e.key.length===1){answer(p,it.o[k]);return}
  if(e.key==='ArrowRight'){e.preventDefault();go(p,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(p,-1)}});
 renderMain();
-if(C.token)setTimeout(()=>cloudSync(true),1500);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&C.token)cloudSync(true)});
+if(C.token)setTimeout(()=>cloudSync(true),1500);else setTimeout(anonSync,2500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(C.token)cloudSync(true)}else cloudFlush()});
 }
 </script>
 <script>

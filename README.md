@@ -35,6 +35,7 @@ Potom otvor `http://localhost:8000`.
 V Nastaveniach sa dá zaregistrovať a prihlásiť **menom a 4-miestnym PINom**. Pokrok sa potom automaticky ukladá do databázy a je dostupný na každom zariadení.
 
 - `supabase/schema.sql` – tabuľka `ucty` a funkcie `registracia`, `prihlasenie`, `nacitaj`, `uloz` (PL/pgSQL, `security definer`).
+- `supabase/admin.sql` – migrácia na verziu 1.9: príznak `admin`, tabuľka `zariadenia` (anonymný pokrok podľa ID zariadenia) a admin funkcie `admin_prehlad`, `admin_pin`, `admin_zmaz`. Oprávnenie admina overuje server cez token, appka ho len zobrazuje.
 - K tabuľke sa cez API nedostane nikto (RLS bez pravidiel, odobraté práva). Appka smie volať len tieto štyri funkcie.
 - PIN sa ukladá ako **bcrypt hash** (`pgcrypto`). Po 5 zlých pokusoch sa účet na 15 minút zamkne.
 - Po prihlásení appka dostane náhodný token a ďalej pracuje len s ním. Pokrok z telefónu a z účtu sa pri ukladaní **zlučuje**.
