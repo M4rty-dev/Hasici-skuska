@@ -14,8 +14,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f4f4f7,#2c2c2e);--ink:light-dark(#111114,#f2f2f7);--mut:light-dark(#6e6e73,#98989f);--line:light-dark(#e5e5ea,#2f2f33);--red:#d62828;--redbg:light-dark(#fdecec,#3b1515);--ok:light-dark(#1e9e52,#34c46a);--okbg:light-dark(#e5f6eb,#11301d);--or:light-dark(#d97b00,#f2a33a);--orbg:light-dark(#fff2dc,#3a2a0c);--blue:light-dark(#0a66d8,#4c9bff);--sel:light-dark(#e6f0ff,#16263f);--yel:light-dark(#fbf3cf,#2f2a12);--yelic:light-dark(#d9b400,#b89a20);--glass:light-dark(rgba(255,255,255,.82),rgba(28,28,30,.82));--sh:0 8px 30px rgba(0,0,0,.12)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f4f4f7,#2c2c2e);--ink:light-dark(#111114,#f2f2f7);--mut:light-dark(#6e6e73,#98989f);--line:light-dark(#e5e5ea,#2f2f33);--red:#d62828;--bad:#d62828;--h1:#e2342b;--h2:#b51d1d;--h3:#a8191b;--rgb:214,40,40;--redbg:light-dark(#fdecec,#3b1515);--ok:light-dark(#1e9e52,#34c46a);--okbg:light-dark(#e5f6eb,#11301d);--or:light-dark(#d97b00,#f2a33a);--orbg:light-dark(#fff2dc,#3a2a0c);--blue:light-dark(#0a66d8,#4c9bff);--sel:light-dark(#e6f0ff,#16263f);--yel:light-dark(#fbf3cf,#2f2a12);--yelic:light-dark(#d9b400,#b89a20);--glass:light-dark(rgba(255,255,255,.82),rgba(28,28,30,.82));--sh:0 8px 30px rgba(0,0,0,.12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-acc=or]{--red:#e8590c;--h1:#f76707;--h2:#c2410c;--h3:#b4410a;--rgb:232,89,12}:root[data-acc=bl]{--red:#0a66d8;--h1:#2f80ed;--h2:#0b52b0;--h3:#0a4a9e;--rgb:10,102,216}:root[data-acc=gr]{--red:#1e9e52;--h1:#2bb062;--h2:#157a3e;--h3:#136e38;--rgb:30,158,82}:root[data-acc=te]{--red:#0d9488;--h1:#14b8a6;--h2:#0f766e;--h3:#0d6660;--rgb:13,148,136}:root[data-acc=pu]{--red:#7c3aed;--h1:#8b5cf6;--h2:#6425c9;--h3:#5b21b6;--rgb:124,58,237}:root[data-acc=pi]{--red:#db2777;--h1:#ec4899;--h2:#be185d;--h3:#a3154f;--rgb:219,39,119}:root[data-bg=gray]{--bg:light-dark(#f2f2f7,#141416);--card:light-dark(#fff,#232326);--card2:light-dark(#f4f4f7,#323236);--line:light-dark(#e5e5ea,#38383d)}body{zoom:var(--fz,1)}:root[data-fs='0.9']{--fz:.9}:root[data-fs='1.1']{--fz:1.1}:root[data-fs='1.2']{--fz:1.2}:root[data-anim=off] *,:root[data-anim=off] *::before,:root[data-anim=off] *::after{animation:none!important;transition:none!important}.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}.sw{width:34px;height:34px;border-radius:50%;background:var(--c);position:relative;transition:transform .15s}.sw:active{transform:scale(.9)}.sw[aria-pressed=true]::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2.5px solid var(--c)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
 body.lock{overflow:hidden}
@@ -55,14 +56,14 @@ mark{background:light-dark(#ffe58a,#6b5300);color:inherit;border-radius:3px;padd
 .donut .dc{position:relative;text-align:center;line-height:1.1}
 .donut .dc b{display:block;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .donut .dc small{font-size:12px;color:var(--mut)}
-.hero{background:linear-gradient(135deg,#e2342b,#b51d1d);color:#fff;border-radius:24px;padding:18px;display:flex;gap:18px;align-items:center;margin-bottom:16px;box-shadow:0 10px 30px rgba(214,40,40,.25)}
+.hero{background:linear-gradient(135deg,var(--h1),var(--h2));color:#fff;border-radius:24px;padding:18px;display:flex;gap:18px;align-items:center;margin-bottom:16px;box-shadow:0 10px 30px rgba(var(--rgb),.25)}
 .hero .donut .dc small{color:rgba(255,255,255,.85)}
 .hero .htx b{font-size:19px;display:block}
 .hero .htx p{margin:4px 0 12px;font-size:13px;opacity:.9;line-height:1.35}
-.hbtn{background:#fff;color:#b51d1d;font-weight:700;font-size:14px;border-radius:999px;padding:10px 16px;min-height:44px;transition:transform .15s}
+.hbtn{background:#fff;color:var(--h2);font-weight:700;font-size:14px;border-radius:999px;padding:10px 16px;min-height:44px;transition:transform .15s}
 .hbtn:active{transform:scale(.96)}
 .st{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;white-space:nowrap}
-.st-n{background:var(--card2);color:var(--mut)}.st-l{background:var(--orbg);color:var(--or)}.st-x{background:var(--redbg);color:var(--red)}.st-u{background:var(--okbg);color:var(--ok)}
+.st-n{background:var(--card2);color:var(--mut)}.st-l{background:var(--orbg);color:var(--or)}.st-x{background:var(--redbg);color:var(--bad)}.st-u{background:var(--okbg);color:var(--ok)}
 </style>
 <main class="wrap" id="app"><h1 class="lt">Testové otázky</h1><p class="note">Načítavam…</p></main>
 
@@ -121,8 +122,8 @@ h1.ct{font-size:32px;line-height:1.08;text-align:center;font-weight:800;letter-s
 .qa{font-weight:700;font-size:17px;line-height:1.35;padding-left:8px}
 .qo{color:var(--mut);padding-left:8px}
 .ca{font-weight:700;color:var(--ok);padding-left:8px}
-.wa{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px;padding-left:8px}
-.na{color:var(--red);font-size:14px;font-weight:600;padding-left:8px}
+.wa{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;padding-left:8px}
+.na{color:var(--bad);font-size:14px;font-weight:600;padding-left:8px}
 .qm{display:flex;align-items:center;gap:10px;margin:14px 0 14px}
 .qm .tp{flex:1;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib0{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--mut)}
@@ -139,7 +140,7 @@ h1.ct{font-size:32px;line-height:1.08;text-align:center;font-weight:800;letter-s
 .qbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 6px}
 .qbar .mid{flex:1;text-align:center;font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .timer{font-variant-numeric:tabular-nums;font-size:15px;padding:0 12px;min-width:70px}
-.timer.warn{color:#fff;background:var(--red);animation:pulse 1s infinite}
+.timer.warn{color:#fff;background:var(--bad);animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .qprog{height:3px;margin:4px 16px 0;background:var(--line);border-radius:3px;overflow:hidden}
 .qprog i{display:block;height:100%;width:0;background:var(--red);border-radius:3px;transition:width .6s cubic-bezier(.3,1.3,.5,1)}
@@ -156,7 +157,7 @@ h1.ct{font-size:32px;line-height:1.08;text-align:center;font-weight:800;letter-s
 .ans svg{width:24px;height:24px}
 .ans.sel{background:var(--sel);border-color:var(--blue)}.ans.sel .L{color:var(--blue);font-weight:600}
 .ans.ok{background:var(--okbg);border-color:var(--ok)}.ans.ok .L,.ans.ok svg{color:var(--ok);font-weight:600}
-.ans.bad{background:var(--redbg);border-color:var(--red)}.ans.bad .L,.ans.bad svg{color:var(--red);font-weight:600}
+.ans.bad{background:var(--redbg);border-color:var(--bad)}.ans.bad .L,.ans.bad svg{color:var(--bad);font-weight:600}
 .ans.dim{opacity:.5}
 .just .ans.ok{animation:okp .5s cubic-bezier(.3,1.5,.5,1)}.just .ans.hit{animation:okp .5s cubic-bezier(.3,1.5,.5,1),ring .8s ease-out}.just .ans.bad{animation:shake .42s}.just .ans.sel{animation:okp .35s cubic-bezier(.3,1.5,.5,1)}
 .just .ans.ok svg path{stroke-dasharray:24;animation:draw .45s .12s both}.just .ans.bad svg path{stroke-dasharray:16;animation:draw .35s .1s both}
@@ -169,7 +170,7 @@ h1.ct{font-size:32px;line-height:1.08;text-align:center;font-weight:800;letter-s
 .fb svg{width:26px;height:26px}
 .fb b{display:block;font-size:16px}
 .fb.g{background:var(--okbg)}.fb.g b,.fb.g svg{color:var(--ok)}
-.fb.r{background:var(--redbg)}.fb.r b,.fb.r svg{color:var(--red)}
+.fb.r{background:var(--redbg)}.fb.r b,.fb.r svg{color:var(--bad)}
 .just .fb{animation:pop2 .5s cubic-bezier(.3,1.4,.5,1) .1s both}.just .pozri{animation:pop2 .5s cubic-bezier(.3,1.4,.5,1) .2s both}
 @keyframes pop2{from{opacity:0;transform:translateY(14px) scale(.96)}}
 .qcard .pozri{width:100%;margin:0;border-radius:16px}
@@ -194,7 +195,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:28px;border-radius:14px;ba
 .rhead{display:flex;align-items:center;gap:16px;padding:18px 20px 30px;margin:0 -16px;background:linear-gradient(180deg,var(--hc),transparent)}
 .rhead.g{--hc:light-dark(#bfe8cc,#14402a)}.rhead.r{--hc:light-dark(#f8cccc,#4a1717)}
 .rico{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;flex:none;color:#fff;animation:bounceIn .6s .15s both}
-.rhead.g .rico{background:var(--ok)}.rhead.r .rico{background:var(--red)}
+.rhead.g .rico{background:var(--ok)}.rhead.r .rico{background:var(--bad)}
 .rico svg{width:36px;height:36px}
 @keyframes bounceIn{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
 .rhead b{font-size:22px;display:block;font-weight:800}
@@ -206,13 +207,13 @@ input[type=range]::-moz-range-thumb{width:44px;height:28px;border-radius:14px;ba
 .rst small,.r3 small{color:var(--mut);font-size:14px}
 .r3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:12px 0 22px}
 .r3 b{font-size:24px;font-weight:700;display:block}
-.r3 .g b{color:var(--ok)}.r3 .r b{color:var(--red)}
+.r3 .g b{color:var(--ok)}.r3 .r b{color:var(--bad)}
 .btn{display:block;width:100%;background:var(--red);color:#fff;font-weight:700;border-radius:16px;padding:15px 20px;min-height:52px;font-size:17px;text-align:center;transition:transform .15s,opacity .2s}
 .btn:active{transform:scale(.98)}
 .btn.sec{background:var(--card);color:var(--ink)}
 .btn.txt{background:none;color:var(--red)}
 .btn+.btn{margin-top:10px}
-.cta{display:block;margin:6px auto 26px;background:var(--red);color:#fff;font-weight:700;font-size:18px;border-radius:999px;padding:14px 34px;min-height:54px;box-shadow:0 8px 24px rgba(214,40,40,.3);transition:transform .15s}
+.cta{display:block;margin:6px auto 26px;background:var(--red);color:#fff;font-weight:700;font-size:18px;border-radius:999px;padding:14px 34px;min-height:54px;box-shadow:0 8px 24px rgba(var(--rgb),.3);transition:transform .15s}
 .cta:active{transform:scale(.95)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:8px 0 20px}
 .trio b{font-size:24px;font-weight:600;display:block}.trio small{color:var(--mut);font-size:13px}
@@ -231,7 +232,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:28px;border-radius:14px;ba
 .q4{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:16px}
 .q4 b{font-size:22px;font-weight:700;display:block}.q4 small{font-size:12px;color:var(--mut)}
 .hico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-.hico.g{background:var(--ok)}.hico.r{background:var(--red)}
+.hico.g{background:var(--ok)}.hico.r{background:var(--bad)}
 .hico svg{width:16px;height:16px}
 .score{background:var(--card2);border-radius:999px;padding:3px 10px;font-weight:600;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -265,7 +266,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:28px;border-radius:14px;ba
 .tog{width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .25s}
 .tog::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .tog[aria-checked=true]{background:var(--ok)}.tog[aria-checked=true]::after{transform:translateX(20px)}
-.danger{color:var(--red);justify-content:center;font-weight:600}
+.danger{color:var(--bad);justify-content:center;font-weight:600}
 .mat p{margin:0 0 12px;line-height:1.55}
 .mat ul{margin:0 0 12px;padding-left:20px}.mat li{margin-bottom:6px;line-height:1.5}
 .mat .lead{font-size:23px;line-height:1.25;font-weight:800;margin:10px 0 18px;letter-spacing:-.01em}
@@ -285,16 +286,16 @@ input[type=range]::-moz-range-thumb{width:44px;height:28px;border-radius:14px;ba
 .sheet .note{text-align:center;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:6px 0 18px}
 .grid button{height:46px;border-radius:12px;background:var(--card);font-weight:600;font-size:15px;animation:cardIn .35s both;transition:transform .15s}.grid button:active{transform:scale(.9)}
-.grid .done{background:var(--sel);color:var(--blue)}.grid .g{background:var(--okbg);color:var(--ok)}.grid .r{background:var(--redbg);color:var(--red)}
+.grid .done{background:var(--sel);color:var(--blue)}.grid .g{background:var(--okbg);color:var(--ok)}.grid .r{background:var(--redbg);color:var(--bad)}
 .grid .cur{outline:2.5px solid var(--red);outline-offset:1px}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;z-index:80;transition:opacity .3s,transform .45s cubic-bezier(.3,1.5,.5,1);width:max-content;max-width:90vw;text-align:center}
 .toast.in{opacity:1;transform:translate(-50%,0)}
 
-.oh{background:linear-gradient(135deg,#e2342b,#a8191b);color:#fff;border-radius:26px;padding:24px 20px 22px;text-align:center;box-shadow:0 12px 32px rgba(214,40,40,.28);position:relative;overflow:hidden;margin-bottom:6px}
+.oh{background:linear-gradient(135deg,var(--h1),var(--h3));color:#fff;border-radius:26px;padding:24px 20px 22px;text-align:center;box-shadow:0 12px 32px rgba(var(--rgb),.28);position:relative;overflow:hidden;margin-bottom:6px}
 .oh::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);right:-70px;top:-90px}
 .oh b{font-size:26px;font-weight:800;display:block;letter-spacing:-.01em}
 .oh p{margin:6px auto 16px;opacity:.92;font-size:15px;max-width:440px;line-height:1.4}
-.oh .cta{background:#fff;color:#b51d1d;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.18);position:relative;z-index:1}
+.oh .cta{background:#fff;color:var(--h2);margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.18);position:relative;z-index:1}
 .oh small{display:block;margin-top:12px;opacity:.85;font-size:13px}
 .ogrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .ot{background:var(--card);border-radius:16px;padding:10px 2px 9px;text-align:center;font-weight:800;font-size:21px;min-height:66px;transition:transform .15s;animation:cardIn .4s both}
@@ -373,7 +374,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 .ulink{color:var(--red);font-weight:600;font-size:13px;padding:4px 0}
 .uch .mh2{color:var(--ink);font-size:16px;margin:16px 0 6px}
 
-.mhero{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,#e2342b,#a8191b);color:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 26px rgba(214,40,40,.25);transition:transform .15s;animation:cardIn .45s both}
+.mhero{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(135deg,var(--h1),var(--h3));color:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 26px rgba(var(--rgb),.25);transition:transform .15s;animation:cardIn .45s both}
 .mhero:active{transform:scale(.98)}
 .mhi{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
 .mht{flex:1}.mht b{display:block;font-size:20px;font-weight:800}.mht small{opacity:.9;font-size:14px}
@@ -411,11 +412,12 @@ const CATS=[
  {id:'pp',n:'Prvá pomoc a BOZP',c:'#1e9e52'}];
 const GL=[['VZ','veliteľ zásahu'],['HJ','hasičská jednotka'],['SaP','sily a prostriedky'],['HaZZ','Hasičský a záchranný zbor'],['KR HaZZ','krajské riaditeľstvo HaZZ'],['OR HaZZ','okresné riaditeľstvo HaZZ'],['DHZO','dobrovoľný hasičský zbor obce'],['DHZ','dobrovoľný hasičský zbor'],['ZHZ','závodný hasičský zbor'],['ZHÚ','závodný hasičský útvar'],['DPO SR','Dobrovoľná požiarna ochrana SR'],['IZS','integrovaný záchranný systém'],['CAS','cisternová automobilová striekačka'],['PS','prenosná motorová striekačka (napr. PS 12 R)'],['PPS','prívesná požiarna striekačka'],['HVP / AP','hasičská vysokozdvižná plošina / automobilová plošina'],['PHA','penový hasiaci automobil'],['PRHA','práškový hasiaci automobil'],['HP','hasiaci prístroj'],['ADP','autonómny dýchací prístroj'],['PHM','pohonné hmoty'],['BOZP','bezpečnosť a ochrana zdravia pri práci'],['VTZ','vyhradené technické zariadenie'],['KPR','kardiopulmonálna resuscitácia'],['RZP','rýchla zdravotná pomoc'],['DC','dýchacie cesty'],['ČOV','čistiareň odpadových vôd'],['NL','nebezpečná látka'],['NŠ','náčelník štábu'],['PZ SR','Policajný zbor SR'],['SIS','Slovenská informačná služba'],['JIS','jednotka intenzívnej starostlivosti'],['ADR','Európska dohoda o medzinárodnej cestnej preprave nebezpečných vecí'],['RID','Poriadok pre medzinárodnú železničnú prepravu nebezpečných vecí'],['Kemlerov kód','identifikačné číslo nebezpečnosti (horná polovica oranžovej tabule)'],['UN kód','štvorčíslie identifikujúce látku (dolná polovica oranžovej tabule)']];
 const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],['Zákon č. 315/2001 Z. z.','o Hasičskom a záchrannom zbore','2001/315'],['Zákon č. 129/2002 Z. z.','o integrovanom záchrannom systéme','2002/129'],['Zákon č. 37/2014 Z. z.','o dobrovoľnej požiarnej ochrane SR','2014/37'],['Vyhláška č. 121/2002 Z. z.','o požiarnej prevencii','2002/121'],['Vyhláška č. 611/2006 Z. z.','o hasičských jednotkách','2006/611'],['Vyhláška č. 162/2006 Z. z.','o hasičskej technike a vecných prostriedkoch','2006/162']];
-const STL={n:['nové','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--red)'],u:['viem','var(--ok)']};
-const RT=[['Neviem','var(--red)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
+const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
+const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='1.7.2',VDATE='13. 12. 2026';
+const VER='1.8',VDATE='13. 12. 2026';
 const CHANGES=[
+ ['1.8','13. 12. 2026',['Stav „nové“ premenovaný na „nepoznám“','Nová sekcia Vzhľad: farba, svetlý/tmavý režim, pozadie, veľkosť písma, animácie a úvodná obrazovka']],
  ['1.7.2','13. 12. 2026',['Nová adresa: hasici.makol.eu']],
  ['1.7.1','13. 12. 2026',['Ukladanie do účtu zapnuté (databáza Supabase)']],
  ['1.7','13. 12. 2026',['Účet s menom a 4-miestnym PINom v Nastaveniach – pokrok sa automaticky ukladá a je dostupný na každom zariadení']],
@@ -428,7 +430,9 @@ const CHANGES=[
  ['1.2','13. 12. 2026',['Ústna skúška s losovaním otázok 1–20, prípravou a sebahodnotením','Režim „Učiť sa“ v materiáloch (odkrývanie po bodoch)','Slovenské stavy otázok, ručné označenie stavu','Chybné otázky sa opakujú v tom istom kole','Záloha a obnova pokroku, nulovanie po častiach']],
  ['1.1','13. 12. 2026',['Štatistiky, nastavenia, história testov s grafom','Animácie, filtre podľa stavu, oprava pádu pri všetkých otázkach']],
  ['1.0','13. 12. 2026',['Prvá verzia – testové otázky, skúška nanečisto, materiály']]];
-const DSET={n:25,min:30,pass:80,order:'r',mix:true,auto:true,exAuto:true,vib:true,rq:true,showA:true,prep:10,pool:'all'};
+const DSET={n:25,min:30,pass:80,order:'r',mix:true,auto:true,exAuto:true,vib:true,rq:true,showA:true,prep:10,pool:'all',theme:'auto',acc:'re',bg:'black',fs:1,anim:'on',start:'ot'};
+const ACCS=[['re','Červená','#d62828'],['or','Oranžová','#e8590c'],['bl','Modrá','#0a66d8'],['gr','Zelená','#1e9e52'],['te','Tyrkysová','#0d9488'],['pu','Fialová','#7c3aed'],['pi','Ružová','#db2777']];
+function applyLook(){const r=document.documentElement,t=S.set;t.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',t.theme);t.acc==='re'?r.removeAttribute('data-acc'):r.setAttribute('data-acc',t.acc);t.bg==='gray'?r.setAttribute('data-bg','gray'):r.removeAttribute('data-bg');+t.fs===1?r.removeAttribute('data-fs'):r.setAttribute('data-fs',String(t.fs));t.anim==='off'?r.setAttribute('data-anim','off'):r.removeAttribute('data-anim')}
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -475,7 +479,7 @@ const I={
  abc:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linecap="round"><path d="m3 4 5 5M8 4 3 9"/><path d="M16.5 3.5 20.5 9h-8z" stroke-linejoin="round"/><circle cx="5.5" cy="17.5" r="3"/><rect x="14" y="14.5" width="6" height="6" rx=".8"/></svg>',
  law:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3.5h12.5V20H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 1 6.5 17h11M8.5 7.5h6M8.5 11h6"/></svg>',
  q:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M9.6 9.7a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5M12 16.8h.01"/></svg>',
- warn:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0zM12 9.5v4M12 17.3h.01"/></svg>',
+ warn:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0zM12 9.5v4M12 17.3h.01"/></svg>',
  starF:'<svg width="26" height="26" viewBox="0 0 24 24" fill="#f5b400"><path d="m12 2.6 2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>',
  bolt:'<svg width="26" height="26" viewBox="0 0 24 24" fill="var(--red)"><path d="M13.5 2 4.5 13.5H11L10 22l9.5-12H13z"/></svg>'};
 const star=on=>`<svg viewBox="0 0 24 24" fill="${on?'#f5b400':'none'}" stroke="${on?'#f5b400':'currentColor'}" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2.6 2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>`;
@@ -559,12 +563,13 @@ function popAll(){while(stack.length){const p=stack.pop();p.close&&p.close(p);p.
 function edgeSwipe(el){let sx=null,sy=0;el.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX<28?t.clientX:null;sy=t.clientY},{passive:true});el.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0];if(t.clientX-sx>80&&Math.abs(t.clientY-sy)<80&&top()&&top().el===el)pop();sx=null},{passive:true})}
 
 /* ---------- main tabs ---------- */
-let tab='ot',GQ='',GSR=[],MQ='';
+applyLook();
+let tab=['ot','sk','ma','st','na'].includes(S.set.start)?S.set.start:'ot',GQ='',GSR=[],MQ='';
 const row=(act,args,ic,t,n)=>`<button class="row" data-act="${act}" ${args}><span class="ic">${ic}</span><span class="t">${t}</span>${n!==undefined?`<span class="n">${n}</span>`:''}${I.chev}</button>`;
 const V={};
 V.ot=()=>{const c=counts(Q),p=Math.round(c.u/Q.length*100);
  return `<h1 class="lt">Testové otázky</h1>
- <div class="hero">${donut(Q,98,11,`<b data-count="${p}" data-suf=" %">0 %</b><small>viem</small>`,true)}<div class="htx"><b>Testové otázky</b><p>${c.u} viem · ${c.l} učím sa · ${c.x} neviem · ${c.n} nových</p><button class="hbtn" data-act="smart">Inteligentné učenie</button></div></div>
+ <div class="hero">${donut(Q,98,11,`<b data-count="${p}" data-suf=" %">0 %</b><small>viem</small>`,true)}<div class="htx"><b>Testové otázky</b><p>${c.u} viem · ${c.l} učím sa · ${c.x} neviem · ${c.n} nepoznám</p><button class="hbtn" data-act="smart">Inteligentné učenie</button></div></div>
  <label class="search">${I.search}<input id="gsrch" data-in="g" type="search" placeholder="Prehľadať všetky otázky" aria-label="Prehľadať všetky otázky" value="${esc(GQ)}"></label>
  <div id="res">${GQ?gres():ogroups()}</div>`};
 function ogroups(){return `<h2 class="gh">Precvičovanie</h2><div class="group">${row('list','data-set="all"',donut(Q,32,4.5),'<b>Všetky otázky</b>',Q.length)}</div>
@@ -617,26 +622,27 @@ const seg=(k,o)=>`<div class="seg" role="group">${o.map(([v,l])=>`<button data-a
 const tog=k=>`<button class="tog" role="switch" aria-checked="${!!S.set[k]}" data-act="tog" data-k="${k}" aria-label="Prepínač"></button>`;
 V.na=()=>`<h1 class="lt">Nastavenia</h1>
  <h2 class="gh">Môj účet</h2><div class="group">${cloudHtml()}</div>
- <h2 class="gh">Ústna skúška</h2><div class="group"><div class="srow"><span class="lab">Čas na prípravu</span>${seg('prep',[[0,'Bez'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[20,'20 min']])}</div><div class="srow"><span class="lab">Losovať otázky<small>„Neovládnuté“ = aspoň jedna podotázka nie je „Viem“</small></span>${seg('pool',[['all','Všetky'],['weak','Neovládnuté'],['new','Nové']])}</div></div>
+ <h2 class="gh">Ústna skúška</h2><div class="group"><div class="srow"><span class="lab">Čas na prípravu</span>${seg('prep',[[0,'Bez'],[5,'5 min'],[10,'10 min'],[15,'15 min'],[20,'20 min']])}</div><div class="srow"><span class="lab">Losovať otázky<small>„Neovládnuté“ = aspoň jedna podotázka nie je „Viem“</small></span>${seg('pool',[['all','Všetky'],['weak','Neovládnuté'],['new','Nepoznám']])}</div></div>
  <h2 class="gh">Test nanečisto</h2><div class="group"><div class="srow"><span class="lab">Počet otázok</span>${seg('n',[[20,'20'],[25,'25'],[30,'30'],[40,'40']])}</div><div class="srow"><span class="lab">Časový limit</span>${seg('min',[[20,'20 min'],[30,'30 min'],[45,'45 min']])}</div><div class="srow"><span class="lab">Potrebná úspešnosť</span>${seg('pass',[[70,'70 %'],[80,'80 %'],[90,'90 %']])}</div><div class="srow inl"><span class="lab">Po zvolení odpovede ísť na ďalšiu</span>${tog('exAuto')}</div></div>
  <h2 class="gh">Precvičovanie testových otázok</h2><div class="group"><div class="srow"><span class="lab">Poradie otázok</span>${seg('order',[['r','Náhodne'],['s','Postupne']])}</div><div class="srow inl"><span class="lab">Chybné otázky zopakovať ešte v tom istom kole<small>kolo neskončí, kým ich nezodpovieš správne</small></span>${tog('rq')}</div><div class="srow inl"><span class="lab">Miešať poradie odpovedí</span>${tog('mix')}</div><div class="srow inl"><span class="lab">Po správnej odpovedi automaticky ďalej</span>${tog('auto')}</div><div class="srow inl"><span class="lab">V zoznamoch ukazovať správne odpovede<small>vypni, ak sa chceš skúšať aj pri prezeraní</small></span>${tog('showA')}</div><div class="srow inl"><span class="lab">Vibrácie<small>len na telefónoch, ktoré to podporujú</small></span>${tog('vib')}</div></div>
+ <h2 class="gh">Vzhľad</h2><div class="group"><div class="srow"><span class="lab">Farba aplikácie<small>${(ACCS.find(a=>a[0]===S.set.acc)||ACCS[0])[1]}${S.set.acc==='re'?' (predvolená)':''}</small></span><div class="swatches">${ACCS.map(([v,l,c])=>`<button class="sw" style="--c:${c}" data-act="set" data-k="acc" data-v="${v}" aria-pressed="${S.set.acc===v}" aria-label="${l}"></button>`).join('')}</div></div><div class="srow"><span class="lab">Režim</span>${seg('theme',[['auto','Systém'],['light','Svetlý'],['dark','Tmavý']])}</div><div class="srow"><span class="lab">Pozadie v tmavom režime</span>${seg('bg',[['black','Čierne'],['gray','Grafitové']])}</div><div class="srow"><span class="lab">Veľkosť písma</span>${seg('fs',[[0.9,'Menšie'],[1,'Normálne'],[1.1,'Väčšie'],[1.2,'Najväčšie']])}</div><div class="srow"><span class="lab">Animácie<small>obmedzené = bez pohybu, rýchlejšie na slabších mobiloch</small></span>${seg('anim',[['on','Plné'],['off','Obmedzené']])}</div><div class="srow"><span class="lab">Po otvorení zobraziť</span>${seg('start',[['ot','Otázky'],['sk','Skúška'],['ma','Materiály'],['st','Štatistiky']])}</div><button class="row" data-act="lookReset" style="justify-content:center;color:var(--red);font-weight:600">Obnoviť predvolený vzhľad</button></div>
  <h2 class="gh">O aplikácii</h2><div class="group"><div class="row"><span class="ic">${I.flame.replace('<svg','<svg width="26" height="26" style="color:var(--red)"')}</span><span class="t">Verzia ${VER}<small>vydaná ${VDATE}</small></span></div>${row('changes','',I.doc,'Čo je nové')}<div class="row"><span class="ic">${I.q}</span><span class="t">Spustené ${matchMedia('(display-mode: standalone)').matches||navigator.standalone?'ako appka na ploche':'v prehliadači'}<small>${'serviceWorker' in navigator&&navigator.serviceWorker.controller?'offline režim zapnutý':'offline režim len v appke z GitHubu'}</small></span></div>${'serviceWorker' in navigator&&navigator.serviceWorker.controller?`<button class="row" data-act="update" style="justify-content:center;color:var(--blue);font-weight:600">Skontrolovať aktualizácie</button>`:''}</div>
  <h2 class="gh">Záloha kódom</h2><div class="group">${row('backup','',I.doc,'Zálohovať pokrok<small>skopíruje kód s celým pokrokom</small>')}${row('restore','',I.law,'Obnoviť zo zálohy<small>vlož skopírovaný kód</small>')}</div>
  <h2 class="gh">Vynulovať</h2><div class="group"><button class="row danger" data-act="resetCat">Vynulovať pokrok jednej témy…</button><button class="row danger" data-act="askReset" data-w="st">Vynulovať všetky testové otázky</button><button class="row danger" data-act="askReset" data-w="or">Vynulovať hodnotenia ústnej skúšky</button><button class="row danger" data-act="askReset" data-w="nt">Vymazať moje osnovy</button><button class="row danger" data-act="askReset" data-w="star">Odstrániť všetky hviezdičky</button><button class="row danger" data-act="askReset" data-w="ex">Vymazať históriu testov</button><button class="row danger" data-act="askReset" data-w="all" style="font-weight:800">Vynulovať úplne všetko</button></div>
- <p class="note">${M.length} vypracovaných tém v ${NUMS.length} otázkach a ${Q.length} testových otázok z nich. Stav testovej otázky: <b>viem</b> = 2× po sebe správne, <b>učím sa</b> = naposledy správne, <b>neviem</b> = naposledy zle. Stav môžeš zmeniť aj ručne ťuknutím na štítok. Pokrok sa ukladá len v tomto prehliadači, preto si ho občas zálohuj.</p>`;
+ <p class="note">${M.length} vypracovaných tém v ${NUMS.length} otázkach a ${Q.length} testových otázok z nich. Stav testovej otázky: <b>viem</b> = 2× po sebe správne, <b>učím sa</b> = naposledy správne, <b>neviem</b> = naposledy zle. Stav môžeš zmeniť aj ručne ťuknutím na štítok. Bez účtu sa pokrok ukladá len v tomto zariadení – prihlás sa v časti Môj účet alebo si ho občas zálohuj.</p>`;
 function renderMain(keep){const a=$('#app');a.innerHTML=V[tab]();if(tab==='ot'&&GQ)feed($('#gf'),GSR,GQ,null);if(!keep){a.classList.remove('fade');void a.offsetWidth;a.classList.add('fade');animateIn(a)}else settle(a);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'))}
 
 /* ---------- list page ---------- */
 function openList(key){push({kind:'list',key,f:'all',q:'',render:rList,mount:lcards,refresh:p=>{const b=$('#lc',p.el),c=$('.chips',p.el),cs=c?c.scrollLeft:0;p.keepN=b?b._n:0;p.quiet();p.keepN=0;const c2=$('.chips',p.el);if(c2){c2.style.scrollBehavior='auto';c2.scrollLeft=cs;c2.style.scrollBehavior=''}}})}
 function lfilter(p){const all=SETS[p.key].f();let l=p.f==='all'?all:all.filter(q=>stat(q.id)===p.f);if(p.q)l=l.filter(q=>match(q.q+' '+q.a.join(' '),p.q));p.cur=l;return{all,l}}
-const EMPTY={n:['Žiadne nové otázky','Všetky si už aspoň raz skúsil.'],l:['Nič v stave „učím sa“','Sem sa dostane otázka, ktorú zodpovieš správne prvýkrát.'],x:['Žiadne otázky v stave „neviem“','Sem sa dostane otázka, na ktorú odpovieš zle.'],u:['Zatiaľ žiadne otázky „viem“','Otázka sa sem dostane, keď ju zodpovieš 2× po sebe správne – alebo ťukni na jej štítok a označ ju.']};
+const EMPTY={n:['Žiadne nepoznané otázky','Všetky si už aspoň raz skúsil.'],l:['Nič v stave „učím sa“','Sem sa dostane otázka, ktorú zodpovieš správne prvýkrát.'],x:['Žiadne otázky v stave „neviem“','Sem sa dostane otázka, na ktorú odpovieš zle.'],u:['Zatiaľ žiadne otázky „viem“','Otázka sa sem dostane, keď ju zodpovieš 2× po sebe správne – alebo ťukni na jej štítok a označ ju.']};
 function lcards(p,still){lfilter(p);const b=$('#lc',p.el);if(!b)return;const e=EMPTY[p.f];b._empty=p.q?'<p class="empty">Nič sa nenašlo.</p>':e?`<p class="empty"><b>${e[0]}</b><small>${e[1]}</small></p>`:'';feed(b,p.cur,p.q,p.el,still?1:p.keepN)}
 function rList(p){const{all}=lfilter(p),c=counts(all),t=SETS[p.key].t;
  return `<div class="nbar"><button class="ib" data-act="back" aria-label="Späť">${I.back}</button><span class="mid"></span><button class="pill" data-act="listPractice">Precvičiť</button></div>
  <div class="pw"><label class="search">${I.search}<input data-in="l" type="search" placeholder="Prehľadať ${esc(t)}" value="${esc(p.q)}" aria-label="Hľadať"></label>
  <h1 class="ct">${esc(t)}</h1>
  <div class="drow"><div><b data-count="${done(all)}" data-suf="%">0%</b><small>hotovo</small></div>${donut(all,124,15,`<b>${all.length}</b><small>celkom</small>`)}<div><b data-count="${acc(all)}" data-suf="%">0%</b><small>úspešnosť</small></div></div>
- <div class="chips">${[['all','Všetky',all.length],['n','Nové',c.n],['l','Učím sa',c.l],['x','Neviem',c.x],['u','Viem',c.u]].map(([k,l,n])=>`<button class="chip" data-act="lf" data-f="${k}" aria-pressed="${p.f===k}">${l} · ${n}</button>`).join('')}</div>
+ <div class="chips">${[['all','Všetky',all.length],['n','Nepoznám',c.n],['l','Učím sa',c.l],['x','Neviem',c.x],['u','Viem',c.u]].map(([k,l,n])=>`<button class="chip" data-act="lf" data-f="${k}" aria-pressed="${p.f===k}">${l} · ${n}</button>`).join('')}</div>
  <div id="lc"></div></div>`}
 
 /* ---------- materials ---------- */
@@ -812,8 +818,8 @@ const A={
  revNext:()=>{const e=top().el.querySelector('.rp.hid');if(e){e.classList.remove('hid');vib(5);e.scrollIntoView({block:'nearest',behavior:'smooth'})}const p=top();if(p.o&&!p.el.querySelector('.rp.hid'))p.o.rev[subs(p.o.n)[p.o.cur].id]=1},
  revAll:()=>{const p=top();p.el.querySelectorAll('.rp.hid').forEach((e,i)=>setTimeout(()=>e.classList.remove('hid'),i*60));if(p.o)p.o.rev[subs(p.o.n)[p.o.cur].id]=1},
  recTog:()=>{const p=top();p.rec=!p.rec;p.draw()},
- mark:b=>{const id=b.dataset.id,q=QB[id];if(!q)return;sheet(`<h3>Označiť otázku</h3><p class="note">${esc(q.q)}</p><button class="btn" style="background:var(--ok)" data-act="setMark" data-id="${id}" data-m="u">Viem</button><button class="btn" style="background:var(--or)" data-act="setMark" data-id="${id}" data-m="l">Učím sa</button><button class="btn" data-act="setMark" data-id="${id}" data-m="x">Neviem</button><button class="btn sec" data-act="setMark" data-id="${id}" data-m="n">Vynulovať (nová)</button>`)},
- setMark:b=>{const id=b.dataset.id,m=b.dataset.m,s=Object.assign({r:0,w:0,l:null,k:0},S.st[id]);if(m==='n')delete S.st[id];else{if(m==='u'){s.l=1;s.k=Math.max(2,s.k)}if(m==='l'){s.l=1;s.k=1}if(m==='x'){s.l=0;s.k=0}S.st[id]=s}save();closeSheet();const p=top();if(p)p.refresh(p);else renderMain(true);toast('Stav zmenený na „'+(m==='n'?'nové':STL[m][0])+'“')},
+ mark:b=>{const id=b.dataset.id,q=QB[id];if(!q)return;sheet(`<h3>Označiť otázku</h3><p class="note">${esc(q.q)}</p><button class="btn" style="background:var(--ok)" data-act="setMark" data-id="${id}" data-m="u">Viem</button><button class="btn" style="background:var(--or)" data-act="setMark" data-id="${id}" data-m="l">Učím sa</button><button class="btn" data-act="setMark" data-id="${id}" data-m="x">Neviem</button><button class="btn sec" data-act="setMark" data-id="${id}" data-m="n">Vynulovať (nepoznám)</button>`)},
+ setMark:b=>{const id=b.dataset.id,m=b.dataset.m,s=Object.assign({r:0,w:0,l:null,k:0},S.st[id]);if(m==='n')delete S.st[id];else{if(m==='u'){s.l=1;s.k=Math.max(2,s.k)}if(m==='l'){s.l=1;s.k=1}if(m==='x'){s.l=0;s.k=0}S.st[id]=s}save();closeSheet();const p=top();if(p)p.refresh(p);else renderMain(true);toast('Stav zmenený na „'+STL[m][0]+'“')},
  resetCat:()=>sheet(`<h3>Vynulovať tému</h3><p class="note">Vyber tému testových otázok, ktorej pokrok chceš vynulovať.</p>${CATS.map(c=>`<button class="btn sec" data-act="askReset" data-w="cat:${c.id}">${c.n}</button>`).join('')}`),
  zoom:b=>{const o=document.createElement('div');o.className='zoom';o.innerHTML=`<button class="ib zx" aria-label="Zavrieť">${I.x}</button><div class="zin"><img src="${b.dataset.src}" alt=""><p>${b.dataset.alt}</p></div>`;document.body.appendChild(o);const zi=o.querySelector('img'),fit=()=>{zi.style.width=Math.max(Math.min(innerWidth-20,zi.naturalWidth),zi.naturalWidth/2)+'px'};zi.complete?fit():zi.addEventListener('load',fit);requestAnimationFrame(()=>requestAnimationFrame(()=>o.classList.add('in')));o.addEventListener('click',e=>{if(e.target.closest('.zx')||!e.target.closest('img')){o.classList.remove('in');setTimeout(()=>o.remove(),300)}})},
  changes:()=>sheet(`<h3>Čo je nové</h3><p class="note">Aktuálna verzia ${VER}</p>${CHANGES.map(([v,d,l],i)=>`<div class="card" style="margin-bottom:10px;animation:cardIn .4s ${i*70}ms both"><b style="font-size:17px">Verzia ${v}</b> <span style="color:var(--mut);font-size:13px">· ${d}</span><ul class="ml" style="margin:8px 0 0">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}<button class="btn sec" data-act="closeSheet">Zavrieť</button>`),
@@ -837,9 +843,10 @@ const A={
  matPractice:b=>startQuiz(SETS['m'+b.dataset.id].f(),{title:'Otázka '+b.dataset.id}),
  matList:()=>openMatList(),matCat:b=>openMatCat(b.dataset.c),ucivo:b=>openUcivo(b.dataset.c),
  toCh:b=>{const p=top(),e=p.el.querySelector('#ch-'+b.dataset.i);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},gloss:()=>openGloss(),
- set:b=>{const k=b.dataset.k,v=b.dataset.v;S.set[k]=isNaN(+v)?v:+v;save();renderMain(true)},
+ set:b=>{const k=b.dataset.k,v=b.dataset.v;S.set[k]=isNaN(+v)?v:+v;save();applyLook();renderMain(true);vib(8)},
+ lookReset:()=>{['theme','acc','bg','fs','anim','start'].forEach(k=>S.set[k]=DSET[k]);save();applyLook();renderMain(true);toast('Vzhľad obnovený')},
  tog:b=>{const k=b.dataset.k;S.set[k]=!S.set[k];save();b.setAttribute('aria-checked',S.set[k]);vib(8)},
- askReset:b=>{const w=b.dataset.w,cat=w.startsWith('cat:')?catOf(w.slice(4)):null,T={st:['Vynulovať testové otázky?','Všetky testové otázky budú znova „nové“.'],or:['Vynulovať ústnu skúšku?','Zmažú sa hodnotenia všetkých tém aj zoznam odpovedí.'],nt:['Vymazať osnovy?','Zmažú sa všetky tvoje napísané osnovy.'],star:['Odstrániť hviezdičky?','Zruší sa označenie všetkých otázok.'],ex:['Vymazať históriu testov?','Zmažú sa všetky uložené testy.'],all:['Vynulovať úplne všetko?','Zmaže sa všetok pokrok, história, osnovy aj hviezdičky. Nastavenia ostanú.']}[w]||[`Vynulovať tému „${cat?cat.n:''}“?`,'Otázky tejto témy budú znova „nové“.'];
+ askReset:b=>{const w=b.dataset.w,cat=w.startsWith('cat:')?catOf(w.slice(4)):null,T={st:['Vynulovať testové otázky?','Všetky testové otázky budú znova „nepoznám“.'],or:['Vynulovať ústnu skúšku?','Zmažú sa hodnotenia všetkých tém aj zoznam odpovedí.'],nt:['Vymazať osnovy?','Zmažú sa všetky tvoje napísané osnovy.'],star:['Odstrániť hviezdičky?','Zruší sa označenie všetkých otázok.'],ex:['Vymazať históriu testov?','Zmažú sa všetky uložené testy.'],all:['Vynulovať úplne všetko?','Zmaže sa všetok pokrok, história, osnovy aj hviezdičky. Nastavenia ostanú.']}[w]||[`Vynulovať tému „${cat?cat.n:''}“?`,'Otázky tejto témy budú znova „nepoznám“.'];
   sheet(`<h3>${T[0]}</h3><p class="note">${T[1]} Nedá sa to vrátiť.</p><button class="btn" data-act="doReset" data-w="${w}">Vynulovať</button><button class="btn sec" data-act="closeSheet">Zrušiť</button>`)},
  doReset:b=>{const w=b.dataset.w;if(w==='ex')S.ex=[];else if(w==='st')S.st={};else if(w==='or'){S.tp={};S.or=[]}else if(w==='nt')S.nt={};else if(w==='star')S.star=[];else if(w==='all'){S.st={};S.star=[];S.ex=[];S.days={};S.tp={};S.or=[];S.nt={}}else if(w.startsWith('cat:'))Q.filter(q=>q.c===w.slice(4)).forEach(q=>delete S.st[q.id]);save();closeSheet();renderMain(true);toast('Hotovo – vynulované')}
 };
