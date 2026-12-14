@@ -431,6 +431,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:15px}
 @keyframes fland{0%{transform:scale(.5)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
 @keyframes fring{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(9)}}
 @keyframes fflash{0%{opacity:.55}100%{opacity:0}}
+.mcode{background:var(--card2);border-radius:12px;padding:12px 14px;margin:10px 0;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;color:var(--txt,inherit);-webkit-overflow-scrolling:touch}
 </style>
 
 <script>
@@ -452,8 +453,9 @@ const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],[
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='2.2',VDATE='13. 12. 2026';
+const VER='2.2.1',VDATE='13. 12. 2026';
 const CHANGES=[
+ ['2.2.1','14. 12. 2026',['Oprava farby „neviem“ v legende ústnej skúšky']],
  ['2.2','13. 12. 2026',['Nová animácia pri losovaní: príde hasičské auto, lafetou nastrieka vylosované číslo a odíde']],
  ['2.1','13. 12. 2026',['Rozloženie pre počítač: menu vľavo, širší obsah, Enter = ďalšia otázka']],
  ['2.0','13. 12. 2026',['Zmena PINu v Nastaveniach → Môj účet','Odhlásenie z ostatných zariadení','Lepšia ochrana účtov a servera proti zneužitiu']],
@@ -640,7 +642,7 @@ V.sk=()=>{const n=S.set.n,need=Math.ceil(n*S.set.pass/100),H=S.ex.filter(e=>e.n)
  return `<h1 class="lt">Skúška</h1>
  <div class="oh"><b>Ústna skúška</b><p>Vylosuj si otázku 1–${NUMS.length}, priprav si odpoveď na podotázky a, b, c a potom ju porovnaj s vypracovaním.</p><button class="cta" data-act="draw">Vylosovať otázku</button><small>${oc[2]} z ${M.length} tém vieš · ${S.or.length} ${pl(S.or.length,'odpovedaná otázka','odpovedané otázky','odpovedaných otázok')}</small></div>
  <h2 class="gh">Prehľad otázok – ťukni na číslo</h2><div class="ogrid">${NUMS.map((k,i)=>`<button class="ot" data-act="oral" data-n="${k}" style="animation-delay:${i*18}ms" aria-label="Otázka ${k}">${k}<span>${subs(k).map(m=>`<i style="background:${S.tp[m.id]?RT[S.tp[m.id].r][1]:'var(--line)'}"></i>`).join('')}</span></button>`).join('')}</div>
- <div class="olg"><span><i style="background:var(--ok)"></i>viem</span><span><i style="background:var(--or)"></i>čiastočne</span><span><i style="background:var(--red)"></i>neviem</span><span><i style="background:var(--line)"></i>neskúšané</span></div>
+ <div class="olg"><span><i style="background:var(--ok)"></i>viem</span><span><i style="background:var(--or)"></i>čiastočne</span><span><i style="background:var(--bad)"></i>neviem</span><span><i style="background:var(--line)"></i>neskúšané</span></div>
  ${S.or.length?`<h2 class="gh">Posledné odpovede</h2><div class="group">${S.or.slice(-6).reverse().map(o=>`<button class="row" data-act="oral" data-n="${o.n}"><span class="badge">${o.n}</span><span class="t">${rel(o.t)}<small>${absd(o.t)}${o.dur?' · '+fmt(o.dur):''}</small></span>${Object.values(o.r).map(v=>`<i class="dot" style="background:${RT[v][1]}"></i>`).join('')}${I.chev}</button>`).join('')}</div>`:''}
  <h2 class="gh" style="margin-top:34px">Test nanečisto</h2>
  <div class="card"><div class="trio" style="margin-top:0"><div><b>${n}</b><small>otázok</small></div><div><b>${S.set.min}</b><small>minút</small></div><div><b>${need}/${n}</b><small>správnych potreba</small></div></div><button class="btn" data-act="startExam">Spustiť test</button></div>
@@ -747,6 +749,7 @@ function blk(B,rec){let h='',i=0;const R=rec?' rp hid':'';
   if(b.t==='li'){h+='<ul class="ml">';while(i<B.length&&B[i].t==='li'){h+=`<li class="${R}" ${rec?'data-act="rev"':''}>${rich(B[i].v)}</li>`;i++}h+='</ul>';continue}
   if(b.t==='kv'){h+='<div class="kvg">';while(i<B.length&&B[i].t==='kv'){const k=B[i];h+=`<div class="kv${k.v?R:''}" ${rec&&k.v?'data-act="rev"':''}><b>${rich(k.k)}</b>${k.v?`<span>${rich(k.v)}</span>`:''}</div>`;i++}h+='</div>';continue}
   if(b.t==='tb'){h+=`<div class="tw"><table class="mt"><thead><tr>${b.h.map(c=>`<th>${rich(c)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r=>`<tr class="${R}" ${rec?'data-act="rev"':''}>${r.map(c=>`<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;i++;continue}
+  if(b.t==='code'){h+=`<pre class="mcode">${esc(b.v)}</pre>`;i++;continue}
   if(b.t==='img'){h+=`<figure class="mfig"><button class="mimg" data-act="zoom" data-src="${esc(b.src)}" data-alt="${esc(b.alt)}" aria-label="Zväčšiť obrázok"><img src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy"></button><figcaption>${esc(b.alt)}</figcaption></figure>`;i++;continue}
   if(b.t==='h3')h+=`<h4 class="mh2">${rich(b.v)}</h4>`;
   else if(b.t==='note')h+=`<div class="mnote${R}" ${rec?'data-act="rev"':''}>${I.warn}<span>${rich(b.v)}</span></div>`;
