@@ -548,7 +548,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 
 
 /* ---------- cloud (Supabase, účty s menom a PINom) ---------- */
-const CLOUD_URL='https://oicpyoxnjnmlhinwxkze.supabase.co',CLOUD_KEY='sb_publishable_iYfdsO43_p-oz97sYNjQcA_9Tg97dTS';
+const CLOUD_URL='https://oicpyoxnjnmlhinwxkze.supabase.co',CLOUD_KEY='sb_publishable_iYfdsO43_p-oz97sYNjQcA_9Tg97dTS',CLOUD_PFX='';
 const cloudOn=()=>/^https:\/\//.test(CLOUD_URL)&&CLOUD_KEY.length>20;
 const CK='zp-ucet';let C={};
 try{const v=JSON.parse(localStorage.getItem(CK));if(v)C=v}catch(e){}
@@ -561,7 +561,7 @@ const hasProg=()=>Object.keys(S.st||{}).length||Object.keys(S.tp||{}).length||(S
 let aBusy=false;
 async function anonSync(){if(aBusy||C.token||!cloudOn()||!hasProg())return;aBusy=true;try{await rpc('uloz_zariadenie',{p_id:C.dev,p_popis:devDesc(),p_data:S});C.alast=Date.now();csave()}catch(e){}finally{aBusy=false}}
 let syncing=false,cTimer=null,cMode='login';
-async function rpc(fn,args){const r=await fetch(CLOUD_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CLOUD_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+async function rpc(fn,args){const r=await fetch(CLOUD_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+CLOUD_PFX+fn,{method:'POST',headers:{apikey:CLOUD_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
  if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Chyba servera ('+r.status+')'));if(j&&j.error)throw new Error(j.error);return j}
 function mergeS(a,b){if(!b)return a;const o=JSON.parse(JSON.stringify(a));o.st=o.st||{};
@@ -876,10 +876,10 @@ function rOral(p){const o=p.o,S3=subs(o.n),bar=(r)=>`<div class="nbar"><button c
 
 /* ---------- quiz ---------- */
 function startQuiz(list,o={}){if(!list.length){toast('V tejto skupine zatiaľ nie sú žiadne otázky');return}
- const ex=o.mode==='e';let arr=o.keep?list.slice():(ex||S.set.order==='r'?shuf(list):list.slice());if(ex)arr=arr.slice(0,S.set.n);
- const z={mode:ex?'e':'p',title:o.title||'Precvičovanie',items:arr.map(q=>({q,o:S.set.mix?shuf([0,1,2]):[0,1,2],a:null})),i:o.start||0,t0:Date.now(),end:ex?Date.now()+S.set.min*60000:0};
+ const ex=o.mode==='e';let arr=o.keep?list.slice():(ex||S.set.order==='r'?shuf(list):list.slice());if(ex)arr=arr.slice(0,o.n||S.set.n);
+ const z={mode:ex?'e':'p',title:o.title||'Precvičovanie',items:arr.map(q=>({q,o:S.set.mix?shuf([0,1,2]):[0,1,2],a:null})),i:o.start||0,t0:Date.now(),min:o.min||S.set.min,g:o.g||'',end:ex?Date.now()+(o.min||S.set.min)*60000:0};
  push({kind:'quiz',z,modal:true,cls:'qz',render:rQuiz,mount:mQuiz,refresh:p=>qUp(p,0),close:p=>clearInterval(p.z.tm)})}
-const startExam=()=>{popAll();renderMain(true);startQuiz(Q,{mode:'e',title:'Skúška'})};
+const startExam=(pool,o)=>{popAll();renderMain(true);startQuiz(pool||Q,Object.assign({mode:'e',title:'Skúška'},o||{}))};
 function rQuiz(p){const z=p.z,ex=z.mode==='e',n=z.items.length;
  return `<div class="qbar">${ex?`<span class="pill timer" id="tmr">${fmt(z.end-Date.now())}</span>`:`<button class="ib" data-act="back" aria-label="Zavrieť">${I.x}</button>`}<span class="mid">${esc(z.title)}</span><button class="pill" data-act="${ex?'finishAsk':'pdone'}">${ex?'Vyhodnotiť':'Hotovo'}</button></div>
  <div class="qprog"><i id="qpi"></i></div><div class="qbody" id="qb"></div>
@@ -911,10 +911,10 @@ function answer(p,k){const z=p.z,it=z.items[z.i],n=z.items.length,i=z.i;
  else{it.a=k;vib(8);qUp(p,0,true);if(S.set.exAuto&&i<n-1)setTimeout(()=>{if(top()===p&&z.i===i)go(p,1)},380)}}
 function finishExam(p){const z=p.z;clearInterval(z.tm);if(z.fin)return;z.fin=1;closeSheet(true);let s=0;
  z.items.forEach(x=>{if(x.a!==null)record(x.q.id,x.a===0);if(x.a===0)s++});
- const n=z.items.length,need=Math.ceil(n*S.set.pass/100),pass=s>=need,dur=Math.min(Date.now()-z.t0,S.set.min*60000);
- S.ex.push({t:Date.now(),n,s,need,pass,dur,items:z.items.map(x=>[x.q.id,x.a,x.o])});S.ex=S.ex.slice(-40);save();
+ const n=z.items.length,need=Math.ceil(n*S.set.pass/100),pass=s>=need,dur=Math.min(Date.now()-z.t0,(z.min||S.set.min)*60000);
+ S.ex.push({t:Date.now(),g:z.g,ti:z.title,n,s,need,pass,dur,items:z.items.map(x=>[x.q.id,x.a,x.o])});S.ex=S.ex.slice(-40);save();
  stack.pop();setTimeout(()=>p.el.remove(),450);
- openRes({mode:'e',title:'Skúška',items:z.items,s,n,need,pass,dur});if(pass)setTimeout(confetti,350)}
+ openRes({mode:'e',title:z.title||'Skúška',items:z.items,s,n,need,pass,dur});if(pass)setTimeout(confetti,350)}
 function openRes(r){r.f='all';push({kind:'res',r,modal:true,render:rRes})}
 function rRes(p){const r=p.r,n=r.n,s=r.s,pc=Math.round(s/n*100),ex=r.mode==='e',good=ex?r.pass:pc>=S.set.pass,wrong=r.items.filter(x=>x.a!==0);
  const [t,sub]=ex?(r.pass?(pc===100?['Perfektné!','Bez jedinej chyby. Si pripravený.']:['Dobrá práca','Prospel si. Gratulujem.']):['Neprospel si',`Potrebuješ ${r.need} správnych, mal si ${s}. Skús to znova.`]):(good?['Výborne','Veľmi dobrý výsledok, len tak ďalej.']:['Ešte trénuj','Chybné otázky si môžeš hneď zopakovať.']);
@@ -953,7 +953,7 @@ const A={
  closeSheet:()=>closeSheet(),
  startExam:()=>startExam(),
  redo:()=>{const r=top().r,l=r.items.filter(x=>x.a!==0).map(x=>x.q);pop(true);startQuiz(l,{keep:true,title:'Chybné otázky'})},
- hist:b=>{const e=S.ex[+b.dataset.i];if(!e||!e.items)return;const items=e.items.filter(x=>QB[x[0]]).map(([id,a,o])=>({q:QB[id],a,o}));openRes({mode:'e',title:'Skúška',items,s:e.s,n:e.n,need:e.need,pass:e.pass,dur:e.dur})},
+ hist:b=>{const e=S.ex[+b.dataset.i];if(!e||!e.items)return;const items=e.items.filter(x=>QB[x[0]]).map(([id,a,o])=>({q:QB[id],a,o}));openRes({mode:'e',title:e.ti||'Skúška',items,s:e.s,n:e.n,need:e.need,pass:e.pass,dur:e.dur})},
  mat:b=>openMat(b.dataset.id),
  draw:()=>{if(top()&&top().kind==='oral')pop(true);draw()},
  oralGo:b=>{closeSheet();openOral(b.dataset.n)},
