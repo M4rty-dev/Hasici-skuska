@@ -142,7 +142,7 @@ h1.ct{font-size:32px;line-height:1.08;text-align:center;font-weight:800;letter-s
 .qbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 6px}
 .qbar .mid{flex:1;text-align:center;font-weight:700;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .timer{font-variant-numeric:tabular-nums;font-size:15px;padding:0 12px;min-width:70px}
-.timer.warn{color:#fff;background:var(--bad);animation:pulse 1s infinite}
+.timer.warn{color:#fff;background:var(--bad);animation:pulse 1s infinite} .qbar .mid small.tsub{display:block;font-size:13px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:1px} .qbar .mid small.tsub.warn{color:var(--bad)}
 @keyframes pulse{50%{transform:scale(1.06)}}
 .qprog{height:3px;margin:4px 16px 0;background:var(--line);border-radius:3px;overflow:hidden}
 .qprog i{display:block;height:100%;width:0;background:var(--red);border-radius:3px;transition:width .6s cubic-bezier(.3,1.3,.5,1)}
@@ -453,8 +453,9 @@ const LAW=[['Zákon č. 314/2001 Z. z.','o ochrane pred požiarmi','2001/314'],[
 const STL={n:['nepoznám','var(--mut)'],l:['učím sa','var(--or)'],x:['neviem','var(--bad)'],u:['viem','var(--ok)']};
 const RT=[['Neviem','var(--bad)'],['Čiastočne','var(--or)'],['Viem','var(--ok)']];
 const KEY='zp-kviz-v1';
-const VER='2.2.1',VDATE='13. 12. 2026';
+const VER='2.2.2',VDATE='13. 12. 2026';
 const CHANGES=[
+ ['2.2.2','14. 12. 2026',['Z testu nanečisto sa dá odísť tlačidlom ✕, časovač je pod názvom testu']],
  ['2.2.1','14. 12. 2026',['Oprava farby „neviem“ v legende ústnej skúšky']],
  ['2.2','13. 12. 2026',['Nová animácia pri losovaní: príde hasičské auto, lafetou nastrieka vylosované číslo a odíde']],
  ['2.1','13. 12. 2026',['Rozloženie pre počítač: menu vľavo, širší obsah, Enter = ďalšia otázka']],
@@ -881,7 +882,7 @@ function startQuiz(list,o={}){if(!list.length){toast('V tejto skupine zatiaľ ni
  push({kind:'quiz',z,modal:true,cls:'qz',render:rQuiz,mount:mQuiz,refresh:p=>qUp(p,0),close:p=>clearInterval(p.z.tm)})}
 const startExam=(pool,o)=>{popAll();renderMain(true);startQuiz(pool||Q,Object.assign({mode:'e',title:'Skúška'},o||{}))};
 function rQuiz(p){const z=p.z,ex=z.mode==='e',n=z.items.length;
- return `<div class="qbar">${ex?`<span class="pill timer" id="tmr">${fmt(z.end-Date.now())}</span>`:`<button class="ib" data-act="back" aria-label="Zavrieť">${I.x}</button>`}<span class="mid">${esc(z.title)}</span><button class="pill" data-act="${ex?'finishAsk':'pdone'}">${ex?'Vyhodnotiť':'Hotovo'}</button></div>
+ return `<div class="qbar"><button class="ib" data-act="${ex?'exitAsk':'back'}" aria-label="Zavrieť">${I.x}</button><span class="mid">${esc(z.title)}${ex?`<small class="tsub" id="tmr">${fmt(z.end-Date.now())}</small>`:''}</span><button class="pill" data-act="${ex?'finishAsk':'pdone'}">${ex?'Vyhodnotiť':'Hotovo'}</button></div>
  <div class="qprog"><i id="qpi"></i></div><div class="qbody" id="qb"></div>
  <div class="qfoot"><div class="qr1"><span class="l"><button id="qst" class="st" data-act="mark" aria-label="Zmeniť stav otázky"></button></span><button class="qcnt" id="qcnt" data-act="grid" aria-label="Prehľad otázok"></button><span class="r"><button class="ib0" data-act="qmat" aria-label="Vypracovaná otázka">${I.book}</button><button class="ib0" id="qstar" data-act="qstar" aria-label="Hviezdička"></button></span></div>
  <div class="qr2"><button class="arr" id="qprev" data-act="prev" aria-label="Predchádzajúca">${I.left}</button><input type="range" id="qr" min="1" max="${n}" value="1" aria-label="Posun medzi otázkami"><button class="arr" id="qnext" data-act="next" aria-label="Ďalšia">${I.right}</button></div></div>`}
@@ -949,6 +950,7 @@ const A={
  pdone:()=>{const z=top().z,a=z.items.filter(x=>x.a!==null);if(!a.length){pop();return}const s=a.filter(x=>x.a===0).length;stack.pop().el.remove();openRes({mode:'p',title:z.title,items:a,s,n:a.length,dur:Date.now()-z.t0})},
  finishAsk:()=>{const z=top().z,un=z.items.filter(x=>x.a===null).length;sheet(`<h3>Vyhodnotiť test?</h3><p class="note">${un?`Nezodpovedané: ${un} ${pl(un,'otázka','otázky','otázok')}. Rátajú sa ako chybné.`:'Všetky otázky máš zodpovedané.'}</p><button class="btn" data-act="finishNow">Vyhodnotiť</button><button class="btn sec" data-act="closeSheet">Pokračovať v teste</button><button class="btn txt" data-act="quit">Ukončiť bez vyhodnotenia</button>`)},
  finishNow:()=>finishExam(top()),
+ exitAsk:()=>sheet(`<h3>Ukončiť test?</h3><p class="note">Odpovede sa nezapočítajú a test sa neuloží do histórie.</p><button class="btn" style="background:var(--bad)" data-act="quit">Ukončiť test</button><button class="btn sec" data-act="closeSheet">Pokračovať v teste</button><button class="btn txt" data-act="finishNow">Radšej vyhodnotiť</button>`),
  quit:()=>{closeSheet();pop()},
  closeSheet:()=>closeSheet(),
  startExam:()=>startExam(),
