@@ -1,7 +1,7 @@
 {
   "name": "Hasičská skúška DHZO a ZHZ",
   "short_name": "Hasičská skúška",
-  "description": "Príprava na teoretickú skúšku členov DHZO a ZHZ – ústna skúška s losovaním, testy, materiály a štatistiky.",
+  "description": "Učenie na skúšku DHZO a ZHZ.",
   "lang": "sk",
   "start_url": "./",
   "scope": "./",
