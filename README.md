@@ -1,4 +1,5 @@
-# hasici
+# FIREFIGHTING LEARNING
+
 
 Appka na učenie na teoretickú skúšku DHZO a ZHZ.
 
